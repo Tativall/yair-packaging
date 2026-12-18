@@ -70,7 +70,7 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
 <div class="side-menu" id="side-menu">
   <div class="side-menu-header">
     <div class="side-menu-logo">
-      <div class="side-logo-icon">EV</div>
+      <div class="side-logo-icon" style="padding:0;overflow:hidden;background:#fff"><img src="assets/img/envy.jpg" alt="Envy" style="width:100%;height:100%;object-fit:contain"></div>
       <div>
         <div class="side-logo-name"><?= htmlspecialchars($bizName) ?></div>
         <div class="side-logo-sub">Embalajes profesionales</div>
