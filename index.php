@@ -37,7 +37,10 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
 [data-theme="light"] .product-card{background:#ffffff !important;border:1px solid #e2e8f0 !important;color:#0f172a !important}
 [data-theme="light"] .product-name,[data-theme="light"] .section-title{color:#0f172a !important}
 [data-theme="light"] .topbar{background:#ffffff !important;color:#0f172a !important;border-bottom:1px solid #e2e8f0 !important}
-[data-theme="light"] .hero{background:linear-gradient(135deg,#0f172a 0%,#0369a1 100%) !important}
+[data-theme="light"] .hero{background:linear-gradient(120deg,#ffffff 0%,#e0f2fe 65%,#bae6fd 100%) !important;color:#0f172a !important;border-bottom:1px solid #bae6fd !important}
+[data-theme="light"] .hero h1,[data-theme="light"] .hero p,[data-theme="light"] .hero .stat-val{color:#0f172a !important}
+[data-theme="light"] .hero .hero-badge{background:#0369a1 !important;color:#fff !important}
+[data-theme="light"] .hero .stat-lbl{color:#475569 !important}
 [data-theme="light"] .filter-chips{background:#ffffff !important;border-bottom:1px solid #e2e8f0 !important}
 @media (min-width: 900px) {
   .hamburger-btn, .side-close, .sidebar-overlay { display: none !important; }
@@ -72,7 +75,7 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
 <div class="side-menu" id="side-menu">
   <div class="side-menu-header">
     <div class="side-menu-logo">
-      <div class="side-logo-icon" style="padding:0;overflow:hidden;background:#fff"><img src="assets/img/envy.jpg" alt="Envy" style="width:100%;height:100%;object-fit:contain"></div>
+      <div class="side-logo-icon" style="padding:0;overflow:hidden;background:#fff"><img src="assets/img/envy-color.png" alt="Envy" style="width:100%;height:100%;object-fit:contain"></div>
       <div>
         <div class="side-logo-name"><?= htmlspecialchars($bizName) ?></div>
         <div class="side-logo-sub">Embalajes profesionales</div>
@@ -164,7 +167,7 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
     </div>
     </div>
     <div style="flex-shrink:0;text-align:center">
-      <img src="assets/img/envy.jpg" alt="Envy Envayair" style="width:170px;max-width:100%;border-radius:20px;background:#fff;padding:10px;box-shadow:0 12px 30px rgba(0,0,0,.25)">
+      <img src="assets/img/envy-color.png" alt="Envy Envayair" style="width:210px;max-width:100%;filter:drop-shadow(0 12px 24px rgba(3,105,161,.25))">
     </div>
     <div class="hero-stats">
       <div class="hero-stat"><strong id="stat-total"><?= $totalProds ?></strong><span>Productos</span></div>
