@@ -859,7 +859,7 @@ tr:hover td {
 /* ===== CATÁLOGO PÚBLICO - FONDO GALAXIA (tus colores) ===== */
 .catalog-bg {
     min-height: 100vh;
-    background: linear-gradient(135deg, #011520 0%, #022030 30%, #012535 65%, #011a28 100%);
+    background: var(--bg-main);
     position: relative;
 }
 
@@ -879,7 +879,7 @@ tr:hover td {
 
 /* HERO con tus colores */
 .hero {
-    background: linear-gradient(135deg, rgba(2,52,89,.8) 0%, rgba(0,44,47,.7) 60%, rgba(10,74,84,.6) 100%);
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #0369a1 100%);
     backdrop-filter: blur(12px);
     padding: 3rem 1.5rem;
     position: relative;
@@ -894,7 +894,7 @@ tr:hover td {
     right: -10%;
     width: 600px;
     height: 600px;
-    background: radial-gradient(circle, rgba(0, 230, 169, 0.15) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.2) 0%, transparent 70%);
     pointer-events: none;
 }
 
