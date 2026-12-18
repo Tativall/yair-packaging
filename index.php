@@ -38,9 +38,15 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
 [data-theme="light"] .product-name,[data-theme="light"] .section-title{color:#0f172a !important}
 [data-theme="light"] .topbar{background:#ffffff !important;color:#0f172a !important;border-bottom:1px solid #e2e8f0 !important}
 [data-theme="light"] .hero{background:linear-gradient(120deg,#ffffff 0%,#e0f2fe 65%,#bae6fd 100%) !important;color:#0f172a !important;border-bottom:1px solid #bae6fd !important}
-[data-theme="light"] .hero h1,[data-theme="light"] .hero p,[data-theme="light"] .hero .stat-val,[data-theme="light"] .hero .hero-stats .stat-val{color:#0f172a !important}
+[data-theme="light"] .hero h1,[data-theme="light"] .hero p,[data-theme="light"] .hero .stat-val,[data-theme="light"] .hero .hero-stats .stat-val{color:#0f172a !important;text-shadow:none !important;filter:none !important;font-family:'Inter',sans-serif !important}
+[data-theme="light"] .hero .stat-val,[data-theme="light"] .hero .hero-stats .stat-val{font-weight:600 !important;letter-spacing:-0.02em !important}
 [data-theme="light"] .hero .hero-badge{background:#0369a1 !important;color:#fff !important}
-[data-theme="light"] .hero .stat-lbl,[data-theme="light"] .hero .hero-stats .stat-lbl{color:#1e293b !important;opacity:1 !important;font-size:.85rem !important;font-weight:600 !important}
+[data-theme="light"] .hero .stat-lbl,[data-theme="light"] .hero .hero-stats .stat-lbl{color:#1e293b !important;opacity:1 !important;font-size:.85rem !important;font-weight:600 !important;margin-top:4px !important;text-shadow:none !important}
+.side-menu-body{padding:1.25rem !important}
+.side-section{margin-bottom:1.1rem !important;padding-bottom:1.1rem !important;border-bottom:1px solid rgba(255,255,255,.07) !important}
+.side-section:last-child{border-bottom:none !important;margin-bottom:0 !important}
+.side-section-title{font-size:.72rem !important;letter-spacing:.06em !important;text-transform:uppercase !important;color:#94a3b8 !important;margin-bottom:.6rem !important}
+.side-share-btn,.side-contact-btn{border-radius:10px !important;font-weight:600 !important;transition:all .15s !important}
 [data-theme="light"] .product-card .product-price{color:#0f172a !important}
 [data-theme="light"] .product-card .product-unit{color:#475569 !important}
 [data-theme="light"] .product-card .product-cat{color:#0369a1 !important}
