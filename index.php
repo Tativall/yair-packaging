@@ -38,9 +38,11 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
 [data-theme="light"] .product-name,[data-theme="light"] .section-title{color:#0f172a !important}
 [data-theme="light"] .topbar{background:#ffffff !important;color:#0f172a !important;border-bottom:1px solid #e2e8f0 !important}
 [data-theme="light"] .hero{background:linear-gradient(120deg,#ffffff 0%,#e0f2fe 65%,#bae6fd 100%) !important;color:#0f172a !important;border-bottom:1px solid #bae6fd !important}
-[data-theme="light"] .hero h1,[data-theme="light"] .hero p,[data-theme="light"] .hero .stat-val{color:#0f172a !important}
+[data-theme="light"] .hero h1,[data-theme="light"] .hero p,[data-theme="light"] .hero .stat-val,[data-theme="light"] .hero .hero-stats .stat-val{color:#0f172a !important}
 [data-theme="light"] .hero .hero-badge{background:#0369a1 !important;color:#fff !important}
-[data-theme="light"] .hero .stat-lbl{color:#475569 !important}
+[data-theme="light"] .hero .stat-lbl,[data-theme="light"] .hero .hero-stats .stat-lbl{color:#334155 !important}
+.side-menu-body{padding:1rem !important}
+.side-section{margin-bottom:1rem !important}
 [data-theme="light"] .filter-chips{background:#ffffff !important;border-bottom:1px solid #e2e8f0 !important}
 @media (min-width: 900px) {
   .hamburger-btn, .side-close, .sidebar-overlay { display: none !important; }
