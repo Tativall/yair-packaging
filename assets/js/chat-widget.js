@@ -29,14 +29,14 @@
     const fab = document.createElement('button');
     fab.id = 'chat-fab';
     fab.setAttribute('aria-label', 'Abrir chat');
-    fab.innerHTML = '💬';
+    fab.innerHTML = '<img src="/assets/img/envy-avatar.png" alt="Soporte Envayair" style="width:100%;height:100%;border-radius:50%;object-fit:cover">';
     fab.onclick = toggleChat;
 
     const win = document.createElement('div');
     win.id = 'chat-window';
     win.innerHTML = `
       <div class="chat-header">
-        <div class="chat-header-avatar">🤖</div>
+        <div class="chat-header-avatar" style="padding:0;overflow:hidden;background:transparent"><img src="/assets/img/envy-avatar.png" alt="Envy" style="width:100%;height:100%;border-radius:50%;object-fit:cover"></div>
         <div class="chat-header-info">
           <div class="chat-header-name">Soporte Envayair</div>
           <div class="chat-header-status"><span class="chat-status-dot"></span> En línea</div>
