@@ -1,7 +1,33 @@
 <?php
-require_once '../config/supabase.php';
+require_once __DIR__ . '/../config/pg.php';
 header('Content-Type: application/json; charset=utf-8');
 if ($_SERVER['REQUEST_METHOD']==='OPTIONS'){http_response_code(200);exit;}
+
+$pdo = getPgConnection();
+$action = $_GET['action'] ?? $_POST['action'] ?? 'list';
+
+if ($pdo && in_array($action, ['list', 'get'])) {
+    if ($action === 'list') {
+        $active = ($_GET['active'] ?? '') === '1';
+        $sql = "SELECT p.id, p.codigo, p.nombre, p.unidad, p.precio_venta AS precio, p.precio_mayorista, COALESCE(p.cant_mayorista, 3) AS cant_mayorista, p.activo, COALESCE(c.nombre, 'General') AS categoria, COALESCE(s.stock, 0) AS stock FROM productos p LEFT JOIN categorias c ON p.categoria_id = c.id LEFT JOIN stock_actual s ON p.id = s.producto_id WHERE p.eliminado_en IS NULL";
+        if ($active) $sql .= " AND p.activo = true";
+        $sql .= " ORDER BY c.nombre ASC, p.nombre ASC";
+        $rows = $pdo->query($sql)->fetchAll();
+        echo json_encode(['success' => true, 'products' => $rows]);
+        exit;
+    }
+    if ($action === 'get') {
+        $id = (int)($_GET['id'] ?? 0);
+        $stmt = $pdo->prepare("SELECT p.id, p.codigo, p.nombre, p.unidad, p.precio_venta AS precio, p.precio_mayorista, COALESCE(p.cant_mayorista, 3) AS cant_mayorista, p.activo, COALESCE(c.nombre, 'General') AS categoria, COALESCE(s.stock, 0) AS stock FROM productos p LEFT JOIN categorias c ON p.categoria_id = c.id LEFT JOIN stock_actual s ON p.id = s.producto_id WHERE p.id = ? AND p.eliminado_en IS NULL LIMIT 1");
+        $stmt->execute([$id]);
+        $r = $stmt->fetch();
+        if (!$r) { http_response_code(404); echo json_encode(['error' => 'No encontrado']); exit; }
+        echo json_encode(['success' => true, 'product' => $r]);
+        exit;
+    }
+}
+
+require_once '../config/supabase.php';
 
 $readOnly = ['list','get','settings'];
 $action   = $_GET['action'] ?? $_POST['action'] ?? 'list';

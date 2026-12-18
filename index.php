@@ -1,16 +1,12 @@
 <?php
+require_once __DIR__ . '/config/pg.php';
 $settings = [];
 $totalProds = 0;
-if (file_exists(__DIR__ . '/config/supabase.php')) {
-    @include_once 'config/supabase.php';
-    if (function_exists('supabase')) {
-        $rows = @supabase('GET','settings?select=clave,valor');
-        if (is_array($rows)) {
-            foreach ($rows as $r) $settings[$r['clave']] = $r['valor'];
-        }
-        $prods = @supabase('GET','productos?select=id&activo=eq.true');
-        if (is_array($prods)) $totalProds = count($prods);
-    }
+$pdo = getPgConnection();
+if ($pdo) {
+    try {
+        $totalProds = (int)$pdo->query("SELECT COUNT(*) FROM productos WHERE activo = true AND eliminado_en IS NULL")->fetchColumn();
+    } catch (Throwable $e) {}
 }
 $bizName   = $settings['nombre_negocio'] ?? 'Envayair';
 $slogan    = $settings['slogan']         ?? 'Embalajes profesionales para tu negocio';
