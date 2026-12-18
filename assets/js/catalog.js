@@ -27,7 +27,6 @@ async function loadProducts() {
 }
 
 function renderCatalog() {
-    const cats      = ['Cartones', 'Plásticos', 'Isopor', 'Accesorios'];
     const catIcons  = { Cartones:'📦', Plásticos:'🧴', Isopor:'🔲', Accesorios:'🛒' };
     const catColors = { Cartones:'#fff3e0', Plásticos:'#e0f2fe', Isopor:'#f0fdf4', Accesorios:'#f3e8ff' };
 
@@ -35,9 +34,10 @@ function renderCatalog() {
     if (currentFilter !== 'all') filtered = allProducts.filter(p => p.categoria === currentFilter);
 
     const grouped = {};
-    cats.forEach(c => {
-        const items = filtered.filter(p => p.categoria === c);
-        if (items.length) grouped[c] = items;
+    filtered.forEach(p => {
+        const c = p.categoria || 'General';
+        if (!grouped[c]) grouped[c] = [];
+        grouped[c].push(p);
     });
 
     const container = document.getElementById('catalog-content');
@@ -54,14 +54,14 @@ function renderCatalog() {
         html += `
         <div class="section-block">
             <div class="section-header">
-                <div class="section-icon" style="background:${catColors[cat]};width:46px;height:46px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.4rem">${catIcons[cat]}</div>
+                <div class="section-icon" style="background:${catColors[cat] || '#e0f2fe'};width:46px;height:46px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.4rem">${catIcons[cat] || '📦'}</div>
                 <div>
                     <div class="section-title">${cat}</div>
                     <div class="section-sub">${items.length} producto${items.length > 1 ? 's' : ''} disponible${items.length > 1 ? 's' : ''}</div>
                 </div>
             </div>
             <div class="product-grid">
-                ${items.map(p => renderProductCard(p, catColors[cat])).join('')}
+                ${items.map(p => renderProductCard(p, catColors[cat] || '#f1f5f9')).join('')}
             </div>
         </div>`;
     });
