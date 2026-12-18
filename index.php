@@ -41,7 +41,9 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
 [data-theme="light"] .filter-chips{background:#ffffff !important;border-bottom:1px solid #e2e8f0 !important}
 @media (min-width: 900px) {
   .hamburger-btn, .side-close, .sidebar-overlay { display: none !important; }
-  .side-menu { position: fixed !important; left: 0 !important; top: 0 !important; bottom: 0 !important; width: 270px !important; transform: none !important; visibility: visible !important; opacity: 1 !important; z-index: 40 !important; background: #0f172a !important; border-right: 1px solid rgba(255,255,255,.08); }
+  .side-menu { position: fixed !important; left: 0 !important; top: 0 !important; bottom: 0 !important; width: 270px !important; transform: none !important; visibility: visible !important; opacity: 1 !important; z-index: 40 !important; background: #0f172a !important; color: #f8fafc !important; border-right: 1px solid rgba(255,255,255,.08); }
+  .side-menu .side-text, .side-menu .side-info-label { color: #cbd5e1 !important; }
+  .side-menu .side-section-title, .side-menu .side-info-val, .side-menu .side-logo-name { color: #ffffff !important; }
   .catalog-bg { padding-left: 270px; }
   .topbar { left: 270px !important; width: calc(100% - 270px) !important; }
 }
@@ -148,7 +150,8 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
 
 <!-- HERO -->
 <div class="hero">
-  <div class="hero-inner">
+  <div class="hero-inner" style="display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap">
+    <div style="flex:1;min-width:260px">
     <div class="hero-badge">✨ Catálogo Oficial</div>
     <h1><span><?= htmlspecialchars($bizName) ?></span><br>Productos &amp; Embalajes</h1>
     <p><?= htmlspecialchars($slogan) ?></p>
@@ -158,6 +161,10 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
     <div class="hero-actions">
       <button class="btn btn-accent btn-lg" onclick="openOrderModal(null,'')">📋 Hacer pedido</button>
       <a href="https://wa.me/<?= htmlspecialchars($whatsapp) ?>?text=Hola!%20Vi%20su%20cat%C3%A1logo%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" class="btn btn-whatsapp btn-lg">💬 WhatsApp</a>
+    </div>
+    </div>
+    <div style="flex-shrink:0;text-align:center">
+      <img src="assets/img/envy.jpg" alt="Envy Envayair" style="width:170px;max-width:100%;border-radius:20px;background:#fff;padding:10px;box-shadow:0 12px 30px rgba(0,0,0,.25)">
     </div>
     <div class="hero-stats">
       <div class="hero-stat"><strong id="stat-total"><?= $totalProds ?></strong><span>Productos</span></div>
