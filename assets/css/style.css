@@ -235,8 +235,6 @@ h1, h2, h3, h4, .page-title, .section-title, .product-name, .stat-value {
 /* ===== TARJETAS ===== */
 .card {
     background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: var(--radius);
     padding: 1.5rem;
@@ -280,8 +278,6 @@ h1, h2, h3, h4, .page-title, .section-title, .product-name, .stat-value {
 /* ===== TOPBAR ===== */
 .topbar {
     background: rgba(1, 21, 32, 0.65);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
     padding: 0.85rem 1.5rem;
     display: flex;
     align-items: center;
@@ -317,7 +313,6 @@ h1, h2, h3, h4, .page-title, .section-title, .product-name, .stat-value {
     position: fixed;
     inset: 0;
     background: rgba(0,10,20,.75);
-    backdrop-filter: blur(8px);
     z-index: 1000;
     align-items: center;
     justify-content: center;
@@ -532,8 +527,6 @@ h1, h2, h3, h4, .page-title, .section-title, .product-name, .stat-value {
 .stat-card {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
     border-radius: var(--radius);
     padding: 1.25rem;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
@@ -588,8 +581,6 @@ h1, h2, h3, h4, .page-title, .section-title, .product-name, .stat-value {
 .prod-card-admin {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     border-radius: var(--radius);
     overflow: hidden;
     transition: all 0.3s;
@@ -675,8 +666,6 @@ h1, h2, h3, h4, .page-title, .section-title, .product-name, .stat-value {
 .cat-card {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     border-radius: var(--radius);
     padding: 1rem;
     display: flex;
@@ -725,8 +714,6 @@ h1, h2, h3, h4, .page-title, .section-title, .product-name, .stat-value {
 /* ===== TABLA ===== */
 .table-wrap {
     background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: var(--radius);
     overflow-x: auto;
@@ -880,7 +867,6 @@ tr:hover td {
 /* HERO con tus colores */
 .hero {
     background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #0369a1 100%);
-    backdrop-filter: blur(12px);
     padding: 3rem 1.5rem;
     position: relative;
     overflow: hidden;
@@ -978,7 +964,6 @@ tr:hover td {
     padding: 0.75rem 1rem;
     overflow-x: auto;
     background: rgba(1,21,32,.8);
-    backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba(42,138,151,.15);
     position: sticky;
     top: 52px;
@@ -1063,8 +1048,6 @@ tr:hover td {
 
 .product-card {
     background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 24px;
     overflow: hidden;
@@ -1156,7 +1139,6 @@ tr:hover td {
     color: #fff;
     padding: 4px 10px;
     border-radius: 12px;
-    backdrop-filter: blur(5px);
 }
 
 .product-footer {
@@ -1191,7 +1173,6 @@ tr:hover td {
 /* Contact strip */
 .contact-strip {
     background: rgba(2,52,89,.7);
-    backdrop-filter: blur(10px);
     border: 1px solid rgba(42,138,151,.25);
     border-radius: var(--radius);
     padding: 1.5rem;
@@ -1244,7 +1225,6 @@ footer span {
 .mobile-nav {
     display: none;
     background: rgba(1,21,32,.95);
-    backdrop-filter: blur(15px);
     padding: 0.4rem 0.5rem calc(0.4rem + env(safe-area-inset-bottom));
     position: fixed;
     bottom: 0;
@@ -1549,7 +1529,6 @@ footer span {
   inset: 0;
   background: rgba(0,10,20,.7);
   z-index: 400;
-  backdrop-filter: blur(4px);
 }
 .sidebar-overlay.open { display: block; }
 
