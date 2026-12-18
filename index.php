@@ -36,7 +36,15 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
 [data-theme="light"] .catalog-bg{background:#f1f5f9 !important}
 [data-theme="light"] .product-card{background:#ffffff !important;border:1px solid #e2e8f0 !important;color:#0f172a !important}
 [data-theme="light"] .product-name,[data-theme="light"] .section-title{color:#0f172a !important}
-[data-theme="light"] .topbar{background:#0f172a !important;color:#fff !important}
+[data-theme="light"] .topbar{background:#ffffff !important;color:#0f172a !important;border-bottom:1px solid #e2e8f0 !important}
+[data-theme="light"] .hero{background:linear-gradient(135deg,#0f172a 0%,#0369a1 100%) !important}
+[data-theme="light"] .filter-chips{background:#ffffff !important;border-bottom:1px solid #e2e8f0 !important}
+@media (min-width: 900px) {
+  .hamburger-btn, .side-close, .sidebar-overlay { display: none !important; }
+  .side-menu { position: fixed !important; left: 0 !important; top: 0 !important; bottom: 0 !important; width: 270px !important; transform: none !important; visibility: visible !important; opacity: 1 !important; z-index: 40 !important; background: #0f172a !important; border-right: 1px solid rgba(255,255,255,.08); }
+  .catalog-bg { padding-left: 270px; }
+  .topbar { left: 270px !important; width: calc(100% - 270px) !important; }
+}
 .empty-state{text-align:center;padding:4rem 1rem;color:var(--muted)}
 .empty-state .big{font-size:3.5rem;margin-bottom:.75rem}
 </style>
@@ -52,7 +60,7 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
   </button>
   <div class="topbar-logo"><?= htmlspecialchars($bizName) ?></div>
   <div class="topbar-actions">
-      <button class="btn btn-ghost btn-sm" onclick="toggleTheme()" title="Tema">🌓</button>
+      <button class="btn btn-ghost btn-sm" id="theme-btn" onclick="toggleTheme()" title="Cambiar tema">🌙</button>
     <a href="https://wa.me/<?= htmlspecialchars($whatsapp) ?>" target="_blank" class="btn btn-whatsapp btn-sm">💬</a>
     <button class="btn btn-ghost btn-sm" onclick="shareCatalog()">📤</button>
   </div>
