@@ -54,6 +54,17 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
 .side-menu-body{padding:1rem !important}
 .side-section{margin-bottom:1rem !important}
 [data-theme="light"] .filter-chips{background:#ffffff !important;border-bottom:1px solid #e2e8f0 !important}
+.hero-inner-flex{display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.hero-mascot img{width:210px;max-width:100%;filter:drop-shadow(0 12px 24px rgba(3,105,161,.25))}
+@media (max-width: 768px) {
+  .hero{padding:2rem 1rem !important}
+  .hero-inner-flex{flex-direction:column !important;align-items:center !important;text-align:center !important;gap:1.25rem !important}
+  .hero-search{margin-left:auto !important;margin-right:auto !important;width:100% !important}
+  .hero-actions{justify-content:center !important}
+  .hero-mascot{order:2 !important}
+  .hero-mascot img{max-width:200px !important;margin:0 auto !important}
+  .hero-stats{justify-content:center !important;gap:24px !important;margin-top:1rem !important}
+}
 @media (min-width: 900px) {
   .hamburger-btn, .side-close, .sidebar-overlay { display: none !important; }
   .side-menu { position: fixed !important; left: 0 !important; top: 0 !important; bottom: 0 !important; width: 270px !important; transform: none !important; visibility: visible !important; opacity: 1 !important; z-index: 40 !important; background: #101C32 !important; color: #f8fafc !important; border-right: 1px solid rgba(255,255,255,.08); }
@@ -165,7 +176,7 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
 
 <!-- HERO -->
 <div class="hero">
-  <div class="hero-inner" style="display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap">
+  <div class="hero-inner hero-inner-flex">
     <div style="flex:1;min-width:260px">
     <div class="hero-badge">✨ Catálogo Oficial</div>
     <h1><span><?= htmlspecialchars($bizName) ?></span><br>Productos &amp; Embalajes</h1>
@@ -178,8 +189,8 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
       <a href="https://wa.me/<?= htmlspecialchars($whatsapp) ?>?text=Hola!%20Vi%20su%20cat%C3%A1logo%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" class="btn btn-whatsapp btn-lg">💬 WhatsApp</a>
     </div>
     </div>
-    <div style="flex-shrink:0;text-align:center">
-      <img src="assets/img/envy-color.png" alt="Envy Envayair" style="width:210px;max-width:100%;filter:drop-shadow(0 12px 24px rgba(3,105,161,.25))">
+    <div class="hero-mascot" style="flex-shrink:0;text-align:center">
+      <img src="assets/img/envy-color.png" alt="Envy Envayair">
     </div>
     <div class="hero-stats">
       <div class="hero-stat"><strong id="stat-total"><?= $totalProds ?></strong><span>Productos</span></div>
