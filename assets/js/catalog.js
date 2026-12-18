@@ -21,7 +21,7 @@ async function loadProducts() {
     } catch (e) {
         if (!allProducts.length) {
             document.getElementById('catalog-content').innerHTML =
-                '<div style="text-align:center;padding:3rem;color:var(--muted)">Error cargando productos.</div>';
+                `<div style="text-align:center;padding:3rem;color:var(--muted)">Error cargando productos: ${e.message}</div>`;
         }
     }
 }

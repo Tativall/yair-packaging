@@ -34,7 +34,7 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
 .empty-state{text-align:center;padding:4rem 1rem;color:var(--muted)}
 .empty-state .big{font-size:3.5rem;margin-bottom:.75rem}
 </style>
-  <script>if(localStorage.getItem("theme")==="light") document.documentElement.setAttribute("data-theme","light");</script>
+  <script>if(localStorage.getItem("theme")!=="dark") document.documentElement.setAttribute("data-theme","light");</script>
 </head>
 <body>
 <div class="catalog-bg">
