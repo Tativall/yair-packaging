@@ -1,0 +1,10 @@
+{
+  "name": "Envayair — Catálogo",
+  "short_name": "Envayair",
+  "description": "Catálogo de productos y embalajes Envayair",
+  "start_url": "/index.php",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "lang": "es"
+}

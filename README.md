@@ -1,4 +1,4 @@
-# YAIR PACKAGING — Versión Supabase
+# ENVAYAIR — Catálogo (Versión Supabase)
 
 ## Configuración (3 pasos)
 

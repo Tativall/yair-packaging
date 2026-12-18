@@ -1,5 +1,5 @@
 // =====================================================
-// YAIR PACKAGING — catalog.js
+// ENVAYAIR — catalog.js
 // =====================================================
 
 // Rutas absolutas — funcionan en Railway y hosting normal
@@ -10,7 +10,7 @@ let currentFilter = 'all';
 
 async function loadProducts() {
     try {
-        const res  = await fetch('/api/products.php?action=list&active=1');
+        const res  = await fetch('/api/products.php?action=list&active=1', { cache: 'no-store' });
         const data = await res.json();
         if (data.success) {
             allProducts = data.products;
@@ -19,8 +19,10 @@ async function loadProducts() {
             renderCatalog();
         }
     } catch (e) {
-        document.getElementById('catalog-content').innerHTML =
-            '<div style="text-align:center;padding:3rem;color:var(--muted)">Error cargando productos.</div>';
+        if (!allProducts.length) {
+            document.getElementById('catalog-content').innerHTML =
+                '<div style="text-align:center;padding:3rem;color:var(--muted)">Error cargando productos.</div>';
+        }
     }
 }
 
@@ -206,6 +208,11 @@ document.addEventListener('DOMContentLoaded', () => {
         ov.addEventListener('click', e => { if (e.target === ov) ov.classList.remove('open'); });
     });
     loadProducts();
+    // Actualización automática en vivo cada 30s y al volver a la pestaña
+    setInterval(loadProducts, 30000);
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) loadProducts();
+    });
 });
 
 function toggleTheme() { const html=document.documentElement; const targetTheme=html.getAttribute("data-theme")==="light"?"dark":"light"; html.setAttribute("data-theme",targetTheme); localStorage.setItem("theme",targetTheme); }

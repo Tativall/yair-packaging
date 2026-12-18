@@ -15,7 +15,7 @@
 
   // ---- Flujo del bot ----
   const BOT_FLOW = [
-    { ask: '¡Hola! 👋 Soy el asistente de **Yair Packaging**.\n¿Cómo te llamás?', field: 'nombre', type: 'text' },
+    { ask: '¡Hola! 👋 Soy el asistente de **Envayair**.\n¿Cómo te llamás?', field: 'nombre', type: 'text' },
     { ask: '¡Mucho gusto, {nombre}! 😊\n¿Qué tipo de producto necesitás?', field: 'producto', type: 'options',
       options: ['📦 Cajas de cartón', '🌀 Film Stretch', '🫧 Plástico burbuja', '🧊 Isopor / Térmico', '🎀 Accesorios', '🔍 No sé bien'] },
     { ask: '¿Cuántas unidades aproximadas necesitás?', field: 'cantidad', type: 'options',
@@ -38,7 +38,7 @@
       <div class="chat-header">
         <div class="chat-header-avatar">🤖</div>
         <div class="chat-header-info">
-          <div class="chat-header-name">Soporte Yair Packaging</div>
+          <div class="chat-header-name">Soporte Envayair</div>
           <div class="chat-header-status"><span class="chat-status-dot"></span> En línea</div>
         </div>
         <button class="chat-header-close" onclick="window.__chatToggle()" aria-label="Cerrar">✕</button>

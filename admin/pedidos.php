@@ -2,7 +2,7 @@
 require_once '../config/supabase.php';
 requireAdmin();
 $rows = supabase('GET','settings?clave=eq.nombre_negocio&select=valor&limit=1');
-$bizName = $rows[0]['valor'] ?? 'Yair Packaging';
+$bizName = $rows[0]['valor'] ?? 'Envayair';
 $newOrdersRows = supabase('GET','pedidos?estado=eq.nuevo&select=id');
 $newOrders = count($newOrdersRows);
 

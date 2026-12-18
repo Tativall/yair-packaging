@@ -30,7 +30,7 @@ unset($o);
 $settingsRows = supabase('GET', 'settings?select=clave,valor');
 $settings = [];
 foreach ($settingsRows as $r) $settings[$r['clave']] = $r['valor'];
-$bizName = $settings['nombre_negocio'] ?? 'Yair Packaging';
+$bizName = $settings['nombre_negocio'] ?? 'Envayair';
 
 $estadoLabel = ['nuevo'=>'Nuevo','leido'=>'Leído','en_proceso'=>'En proceso','completado'=>'Completado','cancelado'=>'Cancelado'];
 $estadoBadge = ['nuevo'=>'nuevo','leido'=>'leido','en_proceso'=>'proceso','completado'=>'hecho','cancelado'=>'cancelado'];

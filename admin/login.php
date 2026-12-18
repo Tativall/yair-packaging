@@ -31,14 +31,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin — Yair Packaging</title>
+<title>Admin — Envayair</title>
 <link rel="stylesheet" href="../assets/css/style.css">
 
   <script>if(localStorage.getItem("theme")==="light") document.documentElement.setAttribute("data-theme","light");</script>
 </head>
 <body>
 <div class="login-box">
-  <div class="login-logo">YAIR <span>PACKAGING</span></div>
+  <div class="login-logo">ENVA<span>YAIR</span></div>
   <div class="login-sub">Panel de administración</div>
   <?php if ($error): ?>
     <div class="alert alert-error">⚠️ <?= htmlspecialchars($error) ?></div>

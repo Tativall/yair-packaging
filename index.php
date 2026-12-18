@@ -3,7 +3,7 @@ require_once 'config/supabase.php';
 $rows = supabase('GET','settings?select=clave,valor');
 $settings = [];
 foreach ($rows as $r) $settings[$r['clave']] = $r['valor'];
-$bizName   = $settings['nombre_negocio'] ?? 'Yair Packaging';
+$bizName   = $settings['nombre_negocio'] ?? 'Envayair';
 $slogan    = $settings['slogan']         ?? 'Embalajes profesionales para tu negocio';
 $whatsapp  = $settings['whatsapp']       ?? '595986537162'; 
 $direccion = $settings['direccion']      ?? 'Asunción, Paraguay';
@@ -16,6 +16,7 @@ $totalProds = count(supabase('GET','productos?select=id&activo=eq.true'));
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="manifest.json">
 <title><?= htmlspecialchars($bizName) ?> — Catálogo</title>
 <meta name="description" content="<?= htmlspecialchars($slogan) ?>">
 <link rel="stylesheet" href="assets/css/style.css">
@@ -51,7 +52,7 @@ $totalProds = count(supabase('GET','productos?select=id&activo=eq.true'));
 <div class="side-menu" id="side-menu">
   <div class="side-menu-header">
     <div class="side-menu-logo">
-      <div class="side-logo-icon">YP</div>
+      <div class="side-logo-icon">EV</div>
       <div>
         <div class="side-logo-name"><?= htmlspecialchars($bizName) ?></div>
         <div class="side-logo-sub">Embalajes profesionales</div>

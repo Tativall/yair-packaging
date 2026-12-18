@@ -4,7 +4,7 @@ requireAdmin();
 $rows = supabase('GET','settings?select=clave,valor');
 $settings = [];
 foreach ($rows as $r) $settings[$r['clave']] = $r['valor'];
-$bizName   = $settings['nombre_negocio'] ?? 'Yair Packaging';
+$bizName   = $settings['nombre_negocio'] ?? 'Envayair';
 $newOrdersRows = supabase('GET','pedidos?estado=eq.nuevo&select=id');
 $newOrders = count($newOrdersRows);
 ?>
@@ -77,7 +77,7 @@ $newOrders = count($newOrdersRows);
     <div class="card">
       <div class="card-header"><div class="card-title">ℹ️ Información del sistema</div></div>
       <div style="font-size:.88rem;color:var(--muted);line-height:2">
-        <p><strong>Sistema:</strong> Yair Packaging v1.0</p>
+        <p><strong>Sistema:</strong> Envayair Catálogo v1.0</p>
         <p><strong>Desarrollado por:</strong> Sistema personalizado</p>
         <p><strong>Base de datos:</strong> MySQL/MariaDB</p>
         <p><strong>Backend:</strong> PHP 8+</p>

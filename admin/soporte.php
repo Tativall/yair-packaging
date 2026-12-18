@@ -8,7 +8,7 @@ requireAdmin();
 $settingsRows = supabase('GET', 'settings?select=clave,valor');
 $settings = [];
 foreach ($settingsRows as $r) $settings[$r['clave']] = $r['valor'];
-$bizName = $settings['nombre_negocio'] ?? 'Yair Packaging';
+$bizName = $settings['nombre_negocio'] ?? 'Envayair';
 ?>
 <!DOCTYPE html>
 <html lang="es">

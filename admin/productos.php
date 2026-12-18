@@ -2,7 +2,7 @@
 require_once '../config/supabase.php';
 requireAdmin();
 $rows = supabase('GET','settings?clave=eq.nombre_negocio&select=valor&limit=1');
-$bizName = $rows[0]['valor'] ?? 'Yair Packaging';
+$bizName = $rows[0]['valor'] ?? 'Envayair';
 $newOrders = count(supabase('GET','pedidos?estado=eq.nuevo&select=id'));
 $categorias = supabase('GET','categorias?select=*&order=orden.asc');
 ?>
@@ -19,7 +19,7 @@ $categorias = supabase('GET','categorias?select=*&order=orden.asc');
 <body class="admin-body">
 <div class="topbar">
   <button class="hamburger-btn" onclick="document.querySelector('.sidebar').classList.toggle('open')" aria-label="Menú"><span></span><span></span><span></span></button>
-  <a href="../index.php" class="topbar-logo">YAIR <span>PACKAGING</span></a>
+  <a href="../index.php" class="topbar-logo">ENVA<span>YAIR</span></a>
   <div class="topbar-actions">
       <button class="btn btn-ghost btn-sm" onclick="toggleTheme()" title="Tema">🌓</button>
     <a href="../index.php" class="btn btn-ghost btn-sm" target="_blank">Catálogo</a>
