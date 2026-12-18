@@ -1,5 +1,5 @@
 /* =====================================================
-   YAIR PACKAGING — Verde Celestial + Fondo Galaxia
+   ENVAYAIR — Azul Corporativo + Diseño Limpio
    Tipografía mejorada (Inter) + Responsive perfecto
    ===================================================== */
 @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap');
@@ -12,32 +12,32 @@
 }
 
 :root {
-    /* DEFAULT: DARK MODE (Premium Glassmorphism) */
-    --primary:   #023459;
-    --primary2:  #02294a;
-    --accent:    #00e6a9;
-    --accent2:   #1E646E;
-    --accent3:   #002C2F;
+    /* DEFAULT: DARK MODE (Envayair Navy + Sky Blue) */
+    --primary:   #0f172a;
+    --primary2:  #1e293b;
+    --accent:    #0ea5e9;
+    --accent2:   #0284c7;
+    --accent3:   #0369a1;
     --green:     #16a34a;
     --red:       #dc2626;
     
-    --bg-dark:   #011520; /* Legacy fallback */
-    --bg-main:   #011520;
-    --bg-card:   rgba(255, 255, 255, 0.03);
+    --bg-dark:   #0f172a; /* Legacy fallback */
+    --bg-main:   #0f172a;
+    --bg-card:   rgba(255, 255, 255, 0.04);
     --border:    rgba(255, 255, 255, 0.15);
     
     --text:        #e2e8f0;
     --text-strong: #ffffff;
-    --muted:       rgba(255, 255, 255, 0.6);
+    --muted:       rgba(255, 255, 255, 0.65);
     
-    --input-bg:    rgba(0, 0, 0, 0.2);
+    --input-bg:    rgba(0, 0, 0, 0.25);
     --input-border:rgba(255, 255, 255, 0.15);
-    --input-focus: rgba(0, 230, 169, 0.4);
+    --input-focus: rgba(14, 165, 233, 0.45);
     
     --font:      'Inter', sans-serif;
     --radius:    14px;
-    --shadow:    0 10px 30px rgba(0, 0, 0, 0.2);
-    --shadow-md: 0 15px 35px rgba(0, 230, 169, 0.15);
+    --shadow:    0 10px 30px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 15px 35px rgba(14, 165, 233, 0.18);
 }
 
 [data-theme="light"] {

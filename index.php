@@ -1,8 +1,17 @@
 <?php
-require_once 'config/supabase.php';
-$rows = supabase('GET','settings?select=clave,valor');
 $settings = [];
-foreach ($rows as $r) $settings[$r['clave']] = $r['valor'];
+$totalProds = 0;
+if (file_exists(__DIR__ . '/config/supabase.php')) {
+    @include_once 'config/supabase.php';
+    if (function_exists('supabase')) {
+        $rows = @supabase('GET','settings?select=clave,valor');
+        if (is_array($rows)) {
+            foreach ($rows as $r) $settings[$r['clave']] = $r['valor'];
+        }
+        $prods = @supabase('GET','productos?select=id&activo=eq.true');
+        if (is_array($prods)) $totalProds = count($prods);
+    }
+}
 $bizName   = $settings['nombre_negocio'] ?? 'Envayair';
 $slogan    = $settings['slogan']         ?? 'Embalajes profesionales para tu negocio';
 $whatsapp  = $settings['whatsapp']       ?? '595986537162'; 
