@@ -541,7 +541,7 @@ h1, h2, h3, h4, .page-title, .section-title, .product-name, .stat-value {
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, #00e6a9, #0099ff);
+    background: linear-gradient(90deg, #20AFA3, #0099ff);
 }
 
 .stat-label {
@@ -568,7 +568,7 @@ h1, h2, h3, h4, .page-title, .section-title, .product-name, .stat-value {
 }
 
 .stat-accent .stat-value {
-    color: #00e6a9;
+    color: #20AFA3;
 }
 
 /* ===== PRODUCTOS ADMIN GRID ===== */
@@ -623,7 +623,7 @@ h1, h2, h3, h4, .page-title, .section-title, .product-name, .stat-value {
     font-weight: 800;
     letter-spacing: 0.5px;
     text-transform: uppercase;
-    color: #00e6a9;
+    color: #20AFA3;
     margin-bottom: 3px;
 }
 
@@ -638,7 +638,7 @@ h1, h2, h3, h4, .page-title, .section-title, .product-name, .stat-value {
 .prod-card-price {
     font-weight: 800;
     font-size: 1.1rem;
-    color: #00e6a9;
+    color: #20AFA3;
 }
 
 .prod-card-footer {
@@ -1087,7 +1087,7 @@ tr:hover td {
     box-shadow: 0 4px 10px rgba(0,0,0,0.2);
 }
 
-.badge-popular-img { background: linear-gradient(135deg, #00e6a9, #0099ff); color: #fff; }
+.badge-popular-img { background: linear-gradient(135deg, #20AFA3, #0099ff); color: #fff; }
 .badge-new-img { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
 .badge-oferta-img { background: linear-gradient(135deg, #ff4b2b, #ff416c); color: #fff; }
 
@@ -1100,7 +1100,7 @@ tr:hover td {
     font-weight: 800;
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: #00e6a9;
+    color: #20AFA3;
     margin-bottom: 6px;
 }
 
@@ -1152,7 +1152,7 @@ tr:hover td {
 .price {
     font-weight: 800;
     font-size: 1.2rem;
-    color: #00e6a9;
+    color: #20AFA3;
     letter-spacing: -0.3px;
     text-shadow: 0 2px 4px rgba(0,0,0,0.3);
 }
