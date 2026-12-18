@@ -210,6 +210,12 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
       <a href="https://wa.me/<?= htmlspecialchars($whatsapp) ?>" target="_blank" class="btn btn-whatsapp">💬 WhatsApp</a>
     </div>
   </div>
+
+  <footer style="margin-top:2.5rem;padding:1.75rem 1rem;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:.85rem">
+    <div style="font-weight:700;color:var(--text);margin-bottom:.35rem"><?= htmlspecialchars($bizName) ?> — <?= htmlspecialchars($slogan) ?></div>
+    <div>📍 <?= htmlspecialchars($direccion) ?> · 🕐 <?= htmlspecialchars($horario) ?> · 💬 <a href="https://wa.me/<?= htmlspecialchars($whatsapp) ?>" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600">WhatsApp</a></div>
+    <div style="margin-top:.5rem;font-size:.78rem;opacity:.8">© <?= date('Y') ?> <?= htmlspecialchars($bizName) ?>. Todos los derechos reservados.</div>
+  </footer>
 </div>
 
 <footer>
