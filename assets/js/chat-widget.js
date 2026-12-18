@@ -15,7 +15,7 @@
 
   // ---- Flujo del bot ----
   const BOT_FLOW = [
-    { ask: '¡Hola! 👋 Soy el asistente de **Envayair**.\n¿Cómo te llamás?', field: 'nombre', type: 'text' },
+    { ask: '¡Hola! 👋 Soy **Envy**, la mascota virtual de **Envayair**.\nEstoy aquí para ayudarte a encontrar los embalajes que necesitás.\n¿Cómo te llamás?', field: 'nombre', type: 'text' },
     { ask: '¡Mucho gusto, {nombre}! 😊\n¿Qué tipo de producto necesitás?', field: 'producto', type: 'options',
       options: ['📦 Cajas de cartón', '🌀 Film Stretch', '🫧 Plástico burbuja', '🧊 Isopor / Térmico', '🎀 Accesorios', '🔍 No sé bien'] },
     { ask: '¿Cuántas unidades aproximadas necesitás?', field: 'cantidad', type: 'options',
