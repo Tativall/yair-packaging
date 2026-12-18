@@ -41,7 +41,7 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
 [data-theme="light"] .hero h1,[data-theme="light"] .hero p,[data-theme="light"] .hero .stat-val,[data-theme="light"] .hero .hero-stats .stat-val{color:#0f172a !important;text-shadow:none !important;filter:none !important;font-family:'Inter',sans-serif !important}
 [data-theme="light"] .hero .stat-val,[data-theme="light"] .hero .hero-stats .stat-val{font-weight:600 !important;letter-spacing:-0.02em !important}
 [data-theme="light"] .hero .hero-badge{background:#0369a1 !important;color:#fff !important}
-[data-theme="light"] .hero .stat-lbl,[data-theme="light"] .hero .hero-stats .stat-lbl{color:#1e293b !important;opacity:1 !important;font-size:.85rem !important;font-weight:600 !important;margin-top:4px !important;text-shadow:none !important}
+.hero-stats .stat-lbl,.hero-stat span{color:inherit !important;opacity:0.85 !important;font-size:0.9rem !important;font-weight:600 !important;margin-top:4px !important;text-shadow:none !important}
 .side-menu-body{padding:1.25rem !important}
 .side-section{margin-bottom:1.1rem !important;padding-bottom:1.1rem !important;border-bottom:1px solid rgba(255,255,255,.07) !important}
 .side-section:last-child{border-bottom:none !important;margin-bottom:0 !important}
