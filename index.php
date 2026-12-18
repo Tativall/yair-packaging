@@ -184,6 +184,10 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
 </div>
 
 <!-- FILTER CHIPS -->
+<div style="background:linear-gradient(90deg,#0369a1,#0284c7);color:#fff;padding:.65rem 1.25rem;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;font-size:.88rem;font-weight:600">
+  <span>🔥 ¡Precios mayoristas disponibles a partir de 3 unidades!</span>
+  <a href="https://wa.me/<?= htmlspecialchars($whatsapp) ?>?text=Hola!%20Quiero%20consultar%20por%20precios%20mayoristas%20y%20ofertas." target="_blank" style="background:#fff;color:#0369a1;padding:4px 12px;border-radius:20px;text-decoration:none;font-size:.8rem;font-weight:700">Consultar ofertas →</a>
+</div>
 <div class="filter-chips" id="filter-chips">
   <div class="chip active" onclick="filterCat('all',this)">🏪 Todos</div>
   <!-- Se cargan dinámicamente -->
