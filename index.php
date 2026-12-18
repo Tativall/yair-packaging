@@ -60,9 +60,10 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
   .hero{padding:2rem 1rem !important}
   .hero-inner-flex{flex-direction:column !important;align-items:center !important;text-align:center !important;gap:1.25rem !important}
   .hero-search{margin-left:auto !important;margin-right:auto !important;width:100% !important}
-  .hero-actions{justify-content:center !important}
+  .hero-search #search-input{font-size:0.9rem !important;padding:10px 12px 10px 38px !important}
+  .hero-actions{justify-content:center !important;margin-top:12px !important}
   .hero-mascot{order:2 !important}
-  .hero-mascot img{max-width:200px !important;margin:0 auto !important}
+  .hero-mascot img{max-width:160px !important;margin:0 auto !important}
   .hero-stats{justify-content:center !important;gap:24px !important;margin-top:1rem !important}
 }
 @media (min-width: 900px) {
