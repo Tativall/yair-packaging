@@ -27,10 +27,16 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
 <link rel="stylesheet" href="assets/css/chat.css">
 <style>
 /* Extra catalog styles */
-.filter-chips{display:flex;gap:6px;padding:.75rem 1rem;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-bottom:1px solid var(--border);background:#fff}
-.filter-chips::-webkit-scrollbar{display:none}
-.chip{display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:20px;font-size:.78rem;font-weight:600;white-space:nowrap;cursor:pointer;border:1.5px solid var(--border);background:#fff;color:var(--muted);transition:all .2s;flex-shrink:0}
+.filter-chips{display:flex;flex-wrap:wrap;gap:8px;padding:.85rem 1.25rem;justify-content:center;border-bottom:1px solid var(--border);background:var(--bg-card)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:20px;font-size:.8rem;font-weight:600;white-space:nowrap;cursor:pointer;border:1.5px solid var(--border);background:var(--bg-card);color:var(--text);transition:all .15s;flex-shrink:0}
 .chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.hero-search{margin-top:1.25rem;max-width:460px;position:relative}
+.hero-search input{width:100%;padding:12px 16px 12px 42px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.95);color:#0f172a;font-size:.95rem;outline:none;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+.hero-search::before{content:'🔍';position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:1rem}
+[data-theme="light"] .catalog-bg{background:#f1f5f9 !important}
+[data-theme="light"] .product-card{background:#ffffff !important;border:1px solid #e2e8f0 !important;color:#0f172a !important}
+[data-theme="light"] .product-name,[data-theme="light"] .section-title{color:#0f172a !important}
+[data-theme="light"] .topbar{background:#0f172a !important;color:#fff !important}
 .empty-state{text-align:center;padding:4rem 1rem;color:var(--muted)}
 .empty-state .big{font-size:3.5rem;margin-bottom:.75rem}
 </style>
@@ -135,9 +141,12 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
 <!-- HERO -->
 <div class="hero">
   <div class="hero-inner">
-    <div class="hero-badge">✨ Catálogo 2026</div>
-    <h1>Embalajes /<br><span>Packaging</span><br>profesional</h1>
+    <div class="hero-badge">✨ Catálogo Oficial</div>
+    <h1><span><?= htmlspecialchars($bizName) ?></span><br>Productos &amp; Embalajes</h1>
     <p><?= htmlspecialchars($slogan) ?></p>
+    <div class="hero-search">
+      <input type="text" id="search-input" placeholder="Buscar producto (ej: bandeja, bolsa, film...)" oninput="renderCatalog()">
+    </div>
     <div class="hero-actions">
       <button class="btn btn-accent btn-lg" onclick="openOrderModal(null,'')">📋 Hacer pedido</button>
       <a href="https://wa.me/<?= htmlspecialchars($whatsapp) ?>?text=Hola!%20Vi%20su%20cat%C3%A1logo%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" class="btn btn-whatsapp btn-lg">💬 WhatsApp</a>
