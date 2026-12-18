@@ -65,6 +65,9 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
   .hero-mascot{order:2 !important}
   .hero-mascot img{max-width:160px !important;margin:0 auto !important}
   .hero-stats{justify-content:center !important;gap:24px !important;margin-top:1rem !important}
+  #filter-chips{flex-wrap:nowrap !important;overflow-x:auto !important;justify-content:flex-start !important;scrollbar-width:none !important;-webkit-overflow-scrolling:touch !important;position:sticky !important;top:56px !important;z-index:30 !important;height:56px !important;align-items:center !important}
+  #filter-chips::-webkit-scrollbar{display:none !important}
+  #filter-chips .chip{flex-shrink:0 !important;white-space:nowrap !important}
 }
 @media (min-width: 900px) {
   .hamburger-btn, .side-close, .sidebar-overlay { display: none !important; }
