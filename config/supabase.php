@@ -13,6 +13,7 @@ define('ADMIN_USER',      'admin');
 define('ADMIN_PASS',      'admin123');
 
 function supabase(string $method, string $endpoint, $body = null, array $extra = []): array {
+    return [];
     $url  = SUPABASE_URL . '/rest/v1/' . ltrim($endpoint, '/');
     $headers = [
         'Content-Type: application/json',
