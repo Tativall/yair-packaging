@@ -13,6 +13,24 @@ $categorias = supabase('GET','categorias?select=*&order=orden.asc');
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Productos — <?= htmlspecialchars($bizName) ?></title>
 <link rel="stylesheet" href="../assets/css/style.css">
+<style>
+@media (max-width: 768px) {
+  .sidebar { position: fixed !important; left: -280px !important; top: 56px !important; bottom: 0 !important; width: 260px !important; z-index: 60 !important; transition: left .25s ease !important; }
+  .sidebar.open { left: 0 !important; }
+  .search-bar, .filter-bar { position: sticky !important; top: 56px !important; z-index: 25 !important; background: var(--bg-main) !important; }
+  .prod-grid { display: flex !important; flex-direction: column !important; gap: 10px !important; }
+  .prod-card { display: flex !important; flex-direction: row !important; align-items: center !important; padding: 10px !important; gap: 12px !important; }
+  .prod-card-img { width: 56px !important; height: 56px !important; min-width: 56px !important; border-radius: 10px !important; }
+  .prod-card-body { flex: 1 !important; min-width: 0 !important; padding: 0 !important; }
+  .prod-card-name { display: -webkit-box !important; -webkit-line-clamp: 2 !important; -webkit-box-orient: vertical !important; overflow: hidden !important; font-size: .9rem !important; }
+  .prod-card-actions { display: flex !important; align-items: center !important; gap: 6px !important; margin-top: 0 !important; }
+  .prod-card-actions .btn { min-height: 44px !important; padding: 0 14px !important; }
+  .prod-card-actions .btn-red { display: none !important; }
+  #overlay-product .modal { width: 100% !important; max-width: 100% !important; height: 100dvh !important; max-height: 100dvh !important; border-radius: 0 !important; overflow-y: auto !important; }
+  #overlay-product .modal input, #overlay-product .modal select { min-height: 44px !important; }
+  #overlay-product .modal .modal-footer { position: sticky !important; bottom: 0 !important; background: var(--bg-card, #1e293b) !important; padding: 12px 0 !important; z-index: 5 !important; }
+}
+</style>
 
   <script>if(localStorage.getItem("theme")==="light") document.documentElement.setAttribute("data-theme","light");</script>
 </head>
@@ -200,7 +218,7 @@ function renderGrid(prods) {
       <div class="prod-card-body">
         <div class="prod-card-cat">${p.categoria||'—'}</div>
         <div class="prod-card-name">${p.nombre}</div>
-        <div class="prod-card-price">₲ ${precio}<span style="font-size:.7rem;color:var(--muted);font-weight:400"> /${p.unidad||'unid'}</span></div>
+        <div class="prod-card-price" onclick="event.stopPropagation();editPriceInline(this,${p.id},${Number(p.precio||0)})" title="Tocá para editar precio">₲ ${precio}<span style="font-size:.7rem;color:var(--muted);font-weight:400"> /${p.unidad||'unid'}</span></div>
         <div class="prod-card-footer">
           <button class="btn btn-outline" onclick="openProductModal(${p.id})">✏️ Editar</button>
           <button class="btn btn-red" onclick="deleteProduct(${p.id},'${p.nombre.replace(/'/g,'')}')">🗑</button>
