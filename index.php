@@ -59,6 +59,8 @@ html[data-theme="light"],:root{
 .product-card .product-price{color:var(--price-color) !important}
 .product-card .product-unit,.section-sub{color:#5b6b7f !important}
 .hero-actions{margin-top:12px !important}
+.btn-whatsapp{background:#20AFA3 !important;border-color:#20AFA3 !important;color:#ffffff !important}
+.btn-whatsapp:hover{background:#178f85 !important;border-color:#178f85 !important}
 .product-card .product-cat{color:var(--cat-color) !important}
 .product-card .btn-sm{background:var(--btn-primary) !important;color:#fff !important}
 .side-menu{background:#14243A !important;color:#f8fafc !important;box-shadow:none !important}
