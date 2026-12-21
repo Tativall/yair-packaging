@@ -23,6 +23,7 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
 <link rel="manifest" href="manifest.json">
 <title><?= htmlspecialchars($bizName) ?> — Catálogo</title>
 <meta name="description" content="<?= htmlspecialchars($slogan) ?>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <link rel="stylesheet" href="assets/css/style.css?v=4">
 <link rel="stylesheet" href="assets/css/chat.css">
 <style>
@@ -55,11 +56,16 @@ html[data-theme="light"],:root{
 .hero-actions{margin-top:12px !important}
 .product-card .product-cat{color:var(--cat-color) !important}
 .product-card .btn-sm{background:var(--btn-primary) !important;color:#fff !important}
-.side-menu-body{padding:1.25rem !important}
-.side-section{margin-bottom:1.1rem !important;padding-bottom:1.1rem !important;border-bottom:1px solid rgba(255,255,255,.07) !important}
-.side-section:last-child{border-bottom:none !important;margin-bottom:0 !important}
-.side-section-title{font-size:.72rem !important;letter-spacing:.06em !important;text-transform:uppercase !important;color:#94a3b8 !important;margin-bottom:.6rem !important}
-.side-share-btn,.side-contact-btn{border-radius:10px !important;font-weight:600 !important;transition:all .15s !important}
+.side-menu{background:#14243A !important;color:#f8fafc !important;box-shadow:none !important}
+.side-menu-header{padding:1.25rem 1.25rem .9rem !important;border-bottom:1px solid rgba(255,255,255,.06) !important}
+.side-logo-icon{width:52px !important;height:52px !important;border-radius:14px !important;border:2px solid rgba(32,175,163,.45) !important;background:#ffffff !important;padding:3px !important}
+.side-menu-body{padding:1.25rem !important;display:flex;flex-direction:column;gap:1.25rem}
+.side-section{margin-bottom:0 !important;padding-bottom:0 !important;border-bottom:none !important}
+.side-section-title{display:flex;align-items:center;gap:7px;font-size:.72rem !important;letter-spacing:.07em !important;text-transform:uppercase !important;color:#20AFA3 !important;font-weight:700 !important;margin-bottom:.5rem !important}
+.side-text{color:#cbd5e1 !important;font-size:.86rem !important;line-height:1.55 !important}
+.side-info-row{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:.65rem .85rem}
+.side-contact-btn.side-wa{background:rgba(32,175,163,.12) !important;border:1px solid rgba(32,175,163,.35) !important;border-radius:12px !important;padding:.75rem .9rem !important;box-shadow:none !important}
+.side-share-btn{background:#0876A8 !important;color:#ffffff !important;border:none !important;border-radius:10px !important;padding:.7rem 1rem !important;font-weight:600 !important;box-shadow:none !important}
 @media (min-width: 769px) { #theme-btn { display: none !important; } }
 [data-theme="light"] .filter-chips{background:#ffffff !important;border-bottom:1px solid #e2e8f0 !important}
 .hero-inner-flex{display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
@@ -98,7 +104,7 @@ html[data-theme="light"],:root{
 }
 @media (min-width: 900px) {
   .hamburger-btn, .side-close, .sidebar-overlay { display: none !important; }
-  .side-menu { position: fixed !important; left: 0 !important; top: 0 !important; bottom: 0 !important; width: 270px !important; transform: none !important; visibility: visible !important; opacity: 1 !important; z-index: 40 !important; background: #101C32 !important; color: #f8fafc !important; border-right: 1px solid rgba(255,255,255,.08); }
+  .side-menu { position: fixed !important; left: 0 !important; top: 0 !important; bottom: 0 !important; width: 270px !important; transform: none !important; visibility: visible !important; opacity: 1 !important; z-index: 40 !important; background: #14243A !important; color: #f8fafc !important; border-right: 1px solid rgba(255,255,255,.06); }
   .side-menu .side-text, .side-menu .side-info-label { color: #cbd5e1 !important; }
   .side-menu .side-section-title, .side-menu .side-info-val, .side-menu .side-logo-name { color: #ffffff !important; }
   .catalog-bg { padding-left: 270px; }
@@ -141,13 +147,13 @@ html[data-theme="light"],:root{
 
     <!-- Quiénes somos -->
     <div class="side-section">
-      <div class="side-section-title">🏢 Quiénes somos</div>
+      <div class="side-section-title"><i class="bi bi-building"></i> Quiénes somos</div>
       <p class="side-text">Somos una empresa especializada en embalajes y packaging profesional. Proveemos cartones, plásticos e isopor de calidad industrial para empresas y emprendedores.</p>
     </div>
 
     <!-- Horario -->
     <div class="side-section">
-      <div class="side-section-title">🕐 Horario de atención</div>
+      <div class="side-section-title"><i class="bi bi-clock"></i> Horario de atención</div>
       <div class="side-info-row">
         <span class="side-info-val"><?= htmlspecialchars($horario) ?></span>
       </div>
@@ -155,9 +161,9 @@ html[data-theme="light"],:root{
 
     <!-- Contacto -->
     <div class="side-section">
-      <div class="side-section-title">📞 Contacto</div>
+      <div class="side-section-title"><i class="bi bi-telephone"></i> Contacto</div>
       <a href="https://wa.me/<?= htmlspecialchars($whatsapp) ?>" target="_blank" class="side-contact-btn side-wa">
-        <span>💬</span>
+        <i class="bi bi-whatsapp" style="font-size:1.25rem;color:#20AFA3"></i>
         <div>
           <div class="side-contact-label">WhatsApp</div>
           <div class="side-contact-val">+<?= htmlspecialchars($whatsapp) ?></div>
@@ -176,16 +182,16 @@ html[data-theme="light"],:root{
 
     <!-- Ubicación -->
     <div class="side-section">
-      <div class="side-section-title">📍 Ubicación</div>
+      <div class="side-section-title"><i class="bi bi-geo-alt"></i> Ubicación</div>
       <div class="side-text"><?= htmlspecialchars($direccion) ?></div>
     </div>
 
     <!-- Compartir -->
     <div class="side-section">
-      <div class="side-section-title">🔗 Compartir catálogo</div>
+      <div class="side-section-title"><i class="bi bi-share"></i> Compartir catálogo</div>
       <p class="side-text" style="margin-bottom:.75rem">Compartí este catálogo con tus clientes y proveedores.</p>
       <button class="side-share-btn" onclick="shareCatalog()">
-        <span>📤</span> Compartir catálogo
+        <i class="bi bi-box-arrow-up"></i> Compartir catálogo
       </button>
       <div class="side-share-url" id="share-url-box" style="display:none">
         <input type="text" id="share-url-input" readonly />
