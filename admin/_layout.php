@@ -50,7 +50,6 @@ function renderAdminStart(string $title, string $active) {
   <nav class="sidebar" onclick="if(event.target.closest('a')) this.classList.remove('open')">
     <a href="productos.php" class="sidebar-item <?= $active==='productos'?'active':'' ?>"><i class="bi bi-boxes"></i> Productos</a>
     <a href="categorias.php" class="sidebar-item <?= $active==='categorias'?'active':'' ?>"><i class="bi bi-tags"></i> Categorías</a>
-    <a href="pedidos.php" class="sidebar-item <?= $active==='pedidos'?'active':'' ?>"><i class="bi bi-cart3"></i> Pedidos</a>
     <a href="ajustes.php" class="sidebar-item <?= $active==='ajustes'?'active':'' ?>"><i class="bi bi-sliders"></i> Datos del catálogo</a>
     <a href="../index.php" target="_blank" class="sidebar-item"><i class="bi bi-shop"></i> Ver catálogo</a>
     <a href="<?= $envayairUrl ?>" class="sidebar-item"><i class="bi bi-arrow-left-circle"></i> Volver al sistema</a>
