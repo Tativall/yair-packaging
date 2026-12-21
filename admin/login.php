@@ -1,4 +1,5 @@
 <?php
+require_once '../config/pg.php';
 require_once '../config/supabase.php';
 
 // Si ya está autenticado ir al dashboard
@@ -12,16 +13,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $user = trim($_POST['usuario'] ?? '');
     $pass = trim($_POST['password'] ?? '');
 
-    if ($user === ADMIN_USER) {
-        // Buscar contraseña en Supabase settings
-        $rows   = supabase('GET', "settings?clave=eq.admin_password&select=valor&limit=1");
-        $stored = $rows[0]['valor'] ?? ADMIN_PASS;
-        $ok     = password_verify($pass, $stored) || $pass === $stored;
-        if ($ok) {
-            loginAdmin();
-            header('Location: dashboard.php');
-            exit;
-        }
+    $ok = false;
+    $pdo = getPgConnection();
+    if ($pdo && $user !== '') {
+        try {
+            $stmt = $pdo->prepare("SELECT password_hash, rol, activo FROM usuarios WHERE usuario = ? LIMIT 1");
+            $stmt->execute([$user]);
+            $u = $stmt->fetch();
+            if ($u && !empty($u['activo']) && in_array(strtolower($u['rol'] ?? ''), ['admin', 'superadmin', 'dueno', 'dueño'])) {
+                $ok = password_verify($pass, $u['password_hash']) || $pass === $u['password_hash'];
+            }
+        } catch (Throwable $e) {}
+    }
+    if (!$ok && $user === ADMIN_USER && $pass === ADMIN_PASS) {
+        $ok = true;
+    }
+    if ($ok) {
+        loginAdmin();
+        header('Location: dashboard.php');
+        exit;
     }
     $error = 'Usuario o contraseña incorrectos.';
 }
@@ -33,6 +43,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin — Envayair</title>
 <link rel="stylesheet" href="../assets/css/style.css">
+<style>
+  body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.5rem;background:#0f172a;color:#f8fafc}
+  .login-box{width:100%;max-width:400px;background:#1e293b;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:2rem;box-shadow:0 20px 45px rgba(0,0,0,.35)}
+  .login-logo{font-size:1.6rem;font-weight:800;text-align:center;margin-bottom:.25rem;color:#fff}
+  .login-logo span{color:#0ea5e9}
+  .login-sub{text-align:center;color:#94a3b8;font-size:.9rem;margin-bottom:1.5rem}
+  .login-box .form-group{margin-bottom:1rem}
+  .login-box label{display:block;font-size:.82rem;font-weight:600;color:#cbd5e1;margin-bottom:.35rem}
+  .login-box input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:#0f172a;color:#fff}
+</style>
 
   <script>if(localStorage.getItem("theme")==="light") document.documentElement.setAttribute("data-theme","light");</script>
 </head>
@@ -46,7 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <form method="POST" action="">
     <div class="form-group">
       <label>Usuario</label>
-      <input type="text" name="usuario" value="admin" autocomplete="username" required />
+      <input type="text" name="usuario" placeholder="root" autocomplete="username" required />
     </div>
     <div class="form-group">
       <label>Contraseña</label>
