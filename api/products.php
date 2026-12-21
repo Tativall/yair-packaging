@@ -6,7 +6,7 @@ if ($_SERVER['REQUEST_METHOD']==='OPTIONS'){http_response_code(200);exit;}
 $pdo = getPgConnection();
 $action = $_GET['action'] ?? $_POST['action'] ?? 'list';
 
-if ($pdo && in_array($action, ['list', 'get'])) {
+if ($pdo) {
     try {
         if ($action === 'list') {
             $active = ($_GET['active'] ?? '') === '1';
@@ -24,6 +24,26 @@ if ($pdo && in_array($action, ['list', 'get'])) {
             $r = $stmt->fetch();
             if (!$r) { http_response_code(404); echo json_encode(['error' => 'No encontrado']); exit; }
             echo json_encode(['success' => true, 'product' => $r], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+        if ($action === 'update') {
+            $id = (int)($_POST['id'] ?? 0);
+            $nombre = trim($_POST['nombre'] ?? '');
+            $precio = (float)($_POST['precio'] ?? 0);
+            $unidad = trim($_POST['unidad'] ?? 'unidad');
+            $activo = ($_POST['activo'] ?? '1') === '1';
+            if (!$id || !$nombre) { http_response_code(400); echo json_encode(['error' => 'ID y nombre obligatorios']); exit; }
+            $stmt = $pdo->prepare("UPDATE productos SET nombre = ?, precio_venta = ?, unidad = ?, activo = ? WHERE id = ? AND eliminado_en IS NULL");
+            $stmt->execute([$nombre, $precio, $unidad, $activo, $id]);
+            echo json_encode(['success' => true]);
+            exit;
+        }
+        if ($action === 'delete') {
+            $id = (int)($_POST['id'] ?? $_GET['id'] ?? 0);
+            if (!$id) { http_response_code(400); echo json_encode(['error' => 'ID obligatorio']); exit; }
+            $stmt = $pdo->prepare("UPDATE productos SET eliminado_en = NOW() WHERE id = ? AND eliminado_en IS NULL");
+            $stmt->execute([$id]);
+            echo json_encode(['success' => true]);
             exit;
         }
     } catch (Throwable $e) {
