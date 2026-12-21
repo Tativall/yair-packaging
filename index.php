@@ -33,26 +33,38 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
 .hero-search{margin-top:1.25rem;max-width:460px;position:relative}
 .hero-search input{width:100%;padding:12px 16px 12px 42px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.95);color:#0f172a;font-size:.95rem;outline:none;box-shadow:0 4px 16px rgba(0,0,0,.15)}
 .hero-search::before{content:'🔍';position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:1rem}
-[data-theme="light"] .catalog-bg{background:#EAF5FC !important}
-[data-theme="light"] .product-card{background:#ffffff !important;border:1px solid #e2e8f0 !important;color:#0f172a !important}
-[data-theme="light"] .product-name,[data-theme="light"] .section-title{color:#0f172a !important}
-[data-theme="light"] .topbar{background:#ffffff !important;color:#0f172a !important;border-bottom:1px solid #e2e8f0 !important}
-[data-theme="light"] .hero{background:linear-gradient(120deg,#ffffff 0%,#e0f2fe 65%,#bae6fd 100%) !important;color:#0f172a !important;border-bottom:1px solid #bae6fd !important}
-[data-theme="light"] .hero h1,[data-theme="light"] .hero p,[data-theme="light"] .hero .stat-val,[data-theme="light"] .hero .hero-stats .stat-val{color:#0f172a !important;text-shadow:none !important;filter:none !important;font-family:'Inter',sans-serif !important}
-[data-theme="light"] .hero .stat-val,[data-theme="light"] .hero .hero-stats .stat-val{font-weight:600 !important;letter-spacing:-0.02em !important}
-[data-theme="light"] .hero .hero-badge{background:#0369a1 !important;color:#fff !important}
-.hero-stats .stat-lbl,.hero-stat span{color:inherit !important;opacity:0.85 !important;font-size:0.9rem !important;font-weight:600 !important;margin-top:4px !important;text-shadow:none !important}
+html[data-theme="light"]{
+  --bg-main:#EAF5FC;--bg-card:#ffffff;--border:#e2e8f0;--text:#0f172a;--muted:#475569;
+  --topbar-bg:#ffffff;--topbar-text:#0f172a;
+  --hero-bg:linear-gradient(120deg,#ffffff 0%,#e0f2fe 65%,#bae6fd 100%);--hero-text:#0f172a;--hero-sub:#334155;
+  --price-color:#20AFA3;--cat-color:#0876A8;--btn-primary:#0876A8;
+}
+html[data-theme="dark"]{
+  --bg-main:#0f172a;--bg-card:#1e293b;--border:rgba(255,255,255,.12);--text:#f8fafc;--muted:#94a3b8;
+  --topbar-bg:#0f172a;--topbar-text:#f8fafc;
+  --hero-bg:linear-gradient(135deg,#0f172a 0%,#1e293b 65%,#0369a1 100%);--hero-text:#f8fafc;--hero-sub:#cbd5e1;
+  --price-color:#20AFA3;--cat-color:#38bdf8;--btn-primary:#0876A8;
+}
+.catalog-bg{background:var(--bg-main) !important}
+.topbar{background:var(--topbar-bg) !important;color:var(--topbar-text) !important;border-bottom:1px solid var(--border) !important}
+.hero{background:var(--hero-bg) !important;color:var(--hero-text) !important;border-bottom:1px solid var(--border) !important}
+.hero h1,.hero p,.hero .stat-val,.hero .hero-stats .stat-val{color:var(--hero-text) !important;text-shadow:none !important;filter:none !important;font-family:'Inter',sans-serif !important}
+.hero .stat-val,.hero .hero-stats .stat-val{font-weight:600 !important;letter-spacing:-0.02em !important}
+.hero .hero-badge{background:var(--btn-primary) !important;color:#fff !important}
+.hero-stats .stat-lbl,.hero-stat span{color:var(--hero-sub) !important;opacity:0.85 !important;font-size:0.9rem !important;font-weight:600 !important;margin-top:4px !important;text-shadow:none !important}
+.filter-chips{background:var(--bg-card) !important;border-bottom:1px solid var(--border) !important}
+.product-card,.modal,.contact-strip{background:var(--bg-card) !important;border:1px solid var(--border) !important;color:var(--text) !important}
+.product-name,.section-title{color:var(--text) !important}
+.product-card .product-price{color:var(--price-color) !important}
+.product-card .product-unit{color:var(--muted) !important}
+.product-card .product-cat{color:var(--cat-color) !important}
+.product-card .btn-sm{background:var(--btn-primary) !important;color:#fff !important}
 .side-menu-body{padding:1.25rem !important}
 .side-section{margin-bottom:1.1rem !important;padding-bottom:1.1rem !important;border-bottom:1px solid rgba(255,255,255,.07) !important}
 .side-section:last-child{border-bottom:none !important;margin-bottom:0 !important}
 .side-section-title{font-size:.72rem !important;letter-spacing:.06em !important;text-transform:uppercase !important;color:#94a3b8 !important;margin-bottom:.6rem !important}
 .side-share-btn,.side-contact-btn{border-radius:10px !important;font-weight:600 !important;transition:all .15s !important}
-[data-theme="light"] .product-card .product-price{color:#20AFA3 !important}
-[data-theme="light"] .product-card .product-unit{color:#475569 !important}
-[data-theme="light"] .product-card .product-cat{color:#0876A8 !important}
-[data-theme="light"] .product-card .btn-sm{background:#0876A8 !important;color:#fff !important}
-.side-menu-body{padding:1rem !important}
-.side-section{margin-bottom:1rem !important}
+@media (min-width: 769px) { #theme-btn { display: none !important; } }
 [data-theme="light"] .filter-chips{background:#ffffff !important;border-bottom:1px solid #e2e8f0 !important}
 .hero-inner-flex{display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
 .hero-mascot img{width:210px;max-width:100%;filter:drop-shadow(0 12px 24px rgba(3,105,161,.25))}
@@ -89,7 +101,17 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
 .empty-state{text-align:center;padding:4rem 1rem;color:var(--muted)}
 .empty-state .big{font-size:3.5rem;margin-bottom:.75rem}
 </style>
-  <script>if(localStorage.getItem("theme")!=="dark") document.documentElement.setAttribute("data-theme","light");</script>
+  <script>
+    (function(){
+      if (window.innerWidth >= 769) {
+        document.documentElement.setAttribute("data-theme", "light");
+      } else {
+        var saved = localStorage.getItem("theme");
+        var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      }
+    })();
+  </script>
 </head>
 <body>
 <div class="catalog-bg">
