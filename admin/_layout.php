@@ -11,7 +11,7 @@ function renderAdminStart(string $title, string $active) {
 <link rel="stylesheet" href="../assets/css/style.css">
 <style>
   :root{color-scheme:light}
-  body.admin-body{background:#f1f5f9 !important;color:#0f172a !important;font-family:'Inter',sans-serif !important;margin:0}
+  body.admin-body{background:#f8fafc !important;color:#101C32 !important;font-family:'Inter',sans-serif !important;margin:0}
   .topbar{background:#ffffff !important;color:#0f172a !important;border-bottom:1px solid #e2e8f0 !important;position:fixed;top:0;left:0;right:0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 1rem;z-index:50}
   .topbar-logo{color:#0f172a !important;font-weight:800;text-decoration:none;font-size:1.1rem}
   .topbar-logo span{color:#0ea5e9}
@@ -19,9 +19,9 @@ function renderAdminStart(string $title, string $active) {
   .sidebar{width:240px;background:#0f172a !important;color:#f8fafc !important;padding:1rem .75rem;flex-shrink:0;display:flex;flex-direction:column;gap:4px}
   .sidebar-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#cbd5e1 !important;text-decoration:none;font-size:.9rem;font-weight:500;transition:all .15s}
   .sidebar-item:hover,.sidebar-item.active{background:#0ea5e9 !important;color:#ffffff !important}
-  .admin-content{flex:1;padding:1.5rem;min-width:0;color:#0f172a !important}
-  .card,.stat-card,.prod-card,.modal{background:#ffffff !important;border:1px solid #e2e8f0 !important;color:#0f172a !important;border-radius:12px}
-  .page-header h1,.page-header h2,h1,h2,h3,label,td,th{color:#0f172a !important}
+  .admin-content{flex:1;padding:1.5rem;min-width:0;background:#f8fafc !important;color:#101C32 !important}
+  .card,.stat-card,.prod-card,.modal{background:#ffffff !important;border:1px solid #e2e8f0 !important;color:#101C32 !important;border-radius:12px}
+  .page-header h1,.page-header h2,h1,h2,h3,label,td,th{color:#101C32 !important}
   .table-wrap{background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;overflow-x:auto}
   table{width:100%;border-collapse:collapse}
   th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #e2e8f0;font-size:.9rem}
@@ -64,3 +64,4 @@ function renderAdminEnd() {
 </body>
 </html>
 <?php }
+

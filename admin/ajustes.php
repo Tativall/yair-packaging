@@ -4,6 +4,7 @@ require_once '../config/supabase.php';
 requireAdmin();
 require_once '_layout.php';
 
+$settingsFile = __DIR__ . '/../config/catalog_settings.json';
 $settings = [
     'nombre_negocio' => 'Envayair',
     'slogan'         => 'Embalajes profesionales para tu negocio',
@@ -11,32 +12,56 @@ $settings = [
     'direccion'      => 'Asunción, Paraguay',
     'horario'        => 'Lun-Vie 8:00-18:00 // Sab 08:00-13:00',
 ];
+if (file_exists($settingsFile)) {
+    $saved = json_decode(file_get_contents($settingsFile), true);
+    if (is_array($saved)) $settings = array_merge($settings, $saved);
+}
+
+$msg = '';
+$err = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $settings = [
+        'nombre_negocio' => trim($_POST['nombre_negocio'] ?? 'Envayair'),
+        'slogan'         => trim($_POST['slogan'] ?? ''),
+        'whatsapp'       => trim($_POST['whatsapp'] ?? ''),
+        'direccion'      => trim($_POST['direccion'] ?? ''),
+        'horario'        => trim($_POST['horario'] ?? ''),
+    ];
+    if (@file_put_contents($settingsFile, json_encode($settings, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)) !== false) {
+        $msg = 'Datos del catálogo guardados correctamente.';
+    } else {
+        $err = 'No se pudieron guardar los datos.';
+    }
+}
 
 renderAdminStart('Datos del catálogo', 'ajustes');
 ?>
 <div class="page-header" style="margin-bottom:1.25rem">
   <h1 style="font-size:1.4rem;font-weight:700;margin:0">Datos del catálogo</h1>
 </div>
-<div class="card" style="padding:1.5rem;max-width:560px">
+<?php if ($msg): ?><div style="background:#dcfce7;color:#166534;padding:10px 14px;border-radius:10px;margin-bottom:1rem;font-weight:600"><?= htmlspecialchars($msg) ?></div><?php endif; ?>
+<?php if ($err): ?><div style="background:#fee2e2;color:#991b1b;padding:10px 14px;border-radius:10px;margin-bottom:1rem;font-weight:600"><?= htmlspecialchars($err) ?></div><?php endif; ?>
+<form method="POST" class="card" style="padding:1.5rem;max-width:560px">
   <div style="margin-bottom:1rem">
     <label style="display:block;font-weight:600;margin-bottom:4px">Nombre del negocio</label>
-    <input type="text" value="<?= htmlspecialchars($settings['nombre_negocio']) ?>" style="width:100%" readonly>
+    <input type="text" name="nombre_negocio" value="<?= htmlspecialchars($settings['nombre_negocio']) ?>" style="width:100%" required>
   </div>
   <div style="margin-bottom:1rem">
     <label style="display:block;font-weight:600;margin-bottom:4px">Eslogan</label>
-    <input type="text" value="<?= htmlspecialchars($settings['slogan']) ?>" style="width:100%" readonly>
+    <input type="text" name="slogan" value="<?= htmlspecialchars($settings['slogan']) ?>" style="width:100%">
   </div>
   <div style="margin-bottom:1rem">
     <label style="display:block;font-weight:600;margin-bottom:4px">WhatsApp</label>
-    <input type="text" value="<?= htmlspecialchars($settings['whatsapp']) ?>" style="width:100%" readonly>
+    <input type="text" name="whatsapp" value="<?= htmlspecialchars($settings['whatsapp']) ?>" style="width:100%">
   </div>
   <div style="margin-bottom:1rem">
     <label style="display:block;font-weight:600;margin-bottom:4px">Dirección</label>
-    <input type="text" value="<?= htmlspecialchars($settings['direccion']) ?>" style="width:100%" readonly>
+    <input type="text" name="direccion" value="<?= htmlspecialchars($settings['direccion']) ?>" style="width:100%">
   </div>
-  <div style="margin-bottom:.5rem">
+  <div style="margin-bottom:1.25rem">
     <label style="display:block;font-weight:600;margin-bottom:4px">Horario</label>
-    <input type="text" value="<?= htmlspecialchars($settings['horario']) ?>" style="width:100%" readonly>
+    <input type="text" name="horario" value="<?= htmlspecialchars($settings['horario']) ?>" style="width:100%">
   </div>
-</div>
+  <button type="submit" class="btn btn-accent" style="background:#0876A8;color:#fff;padding:10px 20px;border:none;border-radius:8px;font-weight:600;cursor:pointer"><i class="bi bi-check2"></i> Guardar</button>
+</form>
 <?php renderAdminEnd(); ?>
