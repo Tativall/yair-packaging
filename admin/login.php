@@ -52,6 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   .login-box .form-group{margin-bottom:1rem}
   .login-box label{display:block;font-size:.82rem;font-weight:600;color:#cbd5e1;margin-bottom:.35rem}
   .login-box input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:#0f172a;color:#fff}
+  .login-box .btn-ghost{background:rgba(255,255,255,.08);color:#e2e8f0;border:1px solid rgba(255,255,255,.15)}
 </style>
 
   <script>if(localStorage.getItem("theme")==="light") document.documentElement.setAttribute("data-theme","light");</script>
