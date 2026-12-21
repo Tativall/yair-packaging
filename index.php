@@ -33,17 +33,12 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
 .hero-search{margin-top:1.25rem;max-width:460px;position:relative}
 .hero-search input{width:100%;padding:12px 16px 12px 42px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.95);color:#0f172a;font-size:.95rem;outline:none;box-shadow:0 4px 16px rgba(0,0,0,.15)}
 .hero-search::before{content:'🔍';position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:1rem}
-html[data-theme="light"]{
-  --bg-main:#EAF5FC;--bg-card:#ffffff;--border:#e2e8f0;--text:#0f172a;--muted:#475569;
+:root{color-scheme:light}
+html[data-theme="light"],:root{
+  --bg-main:#EAF5FC;--bg-card:#ffffff;--border:#e2e8f0;--text:#0f172a;--muted:#5b6b7f;
   --topbar-bg:#ffffff;--topbar-text:#0f172a;
   --hero-bg:linear-gradient(120deg,#ffffff 0%,#e0f2fe 65%,#bae6fd 100%);--hero-text:#0f172a;--hero-sub:#334155;
   --price-color:#20AFA3;--cat-color:#0876A8;--btn-primary:#0876A8;
-}
-html[data-theme="dark"]{
-  --bg-main:#0f172a;--bg-card:#1e293b;--border:rgba(255,255,255,.12);--text:#f8fafc;--muted:#94a3b8;
-  --topbar-bg:#0f172a;--topbar-text:#f8fafc;
-  --hero-bg:linear-gradient(135deg,#0f172a 0%,#1e293b 65%,#0369a1 100%);--hero-text:#f8fafc;--hero-sub:#cbd5e1;
-  --price-color:#20AFA3;--cat-color:#38bdf8;--btn-primary:#0876A8;
 }
 .catalog-bg{background:var(--bg-main) !important}
 .topbar{background:var(--topbar-bg) !important;color:var(--topbar-text) !important;border-bottom:1px solid var(--border) !important}
@@ -56,7 +51,8 @@ html[data-theme="dark"]{
 .product-card,.modal,.contact-strip{background:var(--bg-card) !important;border:1px solid var(--border) !important;color:var(--text) !important}
 .product-name,.section-title{color:var(--text) !important}
 .product-card .product-price{color:var(--price-color) !important}
-.product-card .product-unit{color:var(--muted) !important}
+.product-card .product-unit,.section-sub{color:#5b6b7f !important}
+.hero-actions{margin-top:12px !important}
 .product-card .product-cat{color:var(--cat-color) !important}
 .product-card .btn-sm{background:var(--btn-primary) !important;color:#fff !important}
 .side-menu-body{padding:1.25rem !important}
@@ -111,17 +107,7 @@ html[data-theme="dark"]{
 .empty-state{text-align:center;padding:4rem 1rem;color:var(--muted)}
 .empty-state .big{font-size:3.5rem;margin-bottom:.75rem}
 </style>
-  <script>
-    (function(){
-      if (window.innerWidth >= 769) {
-        document.documentElement.setAttribute("data-theme", "light");
-      } else {
-        var saved = localStorage.getItem("theme");
-        var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        document.documentElement.setAttribute("data-theme", theme);
-      }
-    })();
-  </script>
+  <script>document.documentElement.setAttribute("data-theme", "light");</script>
 </head>
 <body>
 <div class="catalog-bg">
@@ -133,7 +119,6 @@ html[data-theme="dark"]{
   </button>
   <div class="topbar-logo"><?= htmlspecialchars($bizName) ?></div>
   <div class="topbar-actions">
-      <button class="btn btn-ghost btn-sm" id="theme-btn" onclick="toggleTheme()" title="Cambiar tema">🌙</button>
     <a href="https://wa.me/<?= htmlspecialchars($whatsapp) ?>" target="_blank" class="btn btn-whatsapp btn-sm">💬</a>
     <button class="btn btn-ghost btn-sm" onclick="shareCatalog()">📤</button>
   </div>
@@ -163,9 +148,8 @@ html[data-theme="dark"]{
     <!-- Horario -->
     <div class="side-section">
       <div class="side-section-title">🕐 Horario de atención</div>
-      <div class="side-info-row" style="gap:8px;align-items:flex-start">
-        <span class="side-info-label" style="white-space:nowrap">Lunes a Viernes</span>
-        <span class="side-info-val" style="text-align:right"><?= htmlspecialchars($horario) ?></span>
+      <div class="side-info-row">
+        <span class="side-info-val"><?= htmlspecialchars($horario) ?></span>
       </div>
     </div>
 
