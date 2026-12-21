@@ -26,6 +26,22 @@ if ($pdo) {
             echo json_encode(['success' => true, 'product' => $r], JSON_UNESCAPED_UNICODE);
             exit;
         }
+        if ($action === 'upload_photo') {
+            require_once __DIR__ . '/../config/r2.php';
+            $id = (int)($_POST['id'] ?? 0);
+            if (!$id || empty($_FILES['foto']['tmp_name'])) {
+                http_response_code(400); echo json_encode(['error' => 'ID y foto obligatorios']); exit;
+            }
+            $pdo->exec("ALTER TABLE productos ADD COLUMN IF NOT EXISTS foto TEXT");
+            $url = uploadToR2($_FILES['foto']['tmp_name'], $_FILES['foto']['type'] ?: 'image/jpeg', 'productos');
+            if (!$url) {
+                http_response_code(500); echo json_encode(['error' => 'No se pudo subir a R2 (verificá variables R2_*)']); exit;
+            }
+            $stmt = $pdo->prepare("UPDATE productos SET foto = ? WHERE id = ? AND eliminado_en IS NULL");
+            $stmt->execute([$url, $id]);
+            echo json_encode(['success' => true, 'foto' => $url]);
+            exit;
+        }
         if ($action === 'update') {
             $id = (int)($_POST['id'] ?? 0);
             $nombre = trim($_POST['nombre'] ?? '');

@@ -29,8 +29,8 @@ renderAdminStart('Productos', 'productos');
 </style>
 
 <div class="page-header" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:1rem">
-  <h1 style="font-size:1.4rem;font-weight:700;margin:0">Productos</h1>
-  <button class="btn btn-accent" style="background:#0876A8;color:#fff;padding:8px 16px;border:none;border-radius:8px;font-weight:600;cursor:pointer" onclick="openProdModal(0)"><i class="bi bi-plus-lg"></i> Nuevo</button>
+  <h1 style="font-size:1.4rem;font-weight:700;margin:0">Fotos del catálogo</h1>
+  <span style="font-size:.85rem;color:#64748b">Precios, nombres y stock se gestionan en Envayair</span>
 </div>
 
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:1rem">
@@ -51,7 +51,7 @@ renderAdminStart('Productos', 'productos');
         <th>Nombre</th>
         <th>Categoría</th>
         <th>Precio</th>
-        <th style="text-align:right">Acción</th>
+        <th style="text-align:right">Foto</th>
       </tr>
     </thead>
     <tbody id="prod-tbody">
@@ -62,35 +62,35 @@ renderAdminStart('Productos', 'productos');
 
 <div class="prod-mobile-list" id="prod-mobile-list"></div>
 
-<div class="overlay" id="overlay-product" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:100;align-items:center;justify-content:center;padding:1rem">
-  <div class="modal" style="width:100%;max-width:460px;padding:1.5rem;max-height:90dvh;overflow-y:auto">
+<div class="overlay" id="overlay-photo" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:100;align-items:center;justify-content:center;padding:1rem">
+  <div class="modal" style="width:100%;max-width:420px;padding:1.5rem">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
-      <h3 id="prod-modal-title" style="margin:0">Editar producto</h3>
-      <button type="button" onclick="closeProdModal()" style="background:none;border:none;font-size:1.2rem;cursor:pointer;color:#475569">✕</button>
+      <h3 id="photo-modal-title" style="margin:0;font-size:1.1rem">Foto del producto</h3>
+      <button type="button" onclick="closePhotoModal()" style="background:none;border:none;font-size:1.2rem;cursor:pointer;color:#475569">✕</button>
     </div>
-    <input type="hidden" id="prod-id" value="0">
-    <div style="margin-bottom:1rem">
-      <label style="display:block;font-weight:600;margin-bottom:4px">Nombre *</label>
-      <input type="text" id="prod-nombre" style="width:100%;min-height:44px">
+    <input type="hidden" id="photo-prod-id" value="0">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem">
+      <label class="btn btn-outline btn-sm" style="min-height:44px;display:inline-flex;align-items:center;gap:6px;cursor:pointer">
+        <i class="bi bi-camera"></i> Tomar foto
+        <input type="file" accept="image/*" capture="environment" style="display:none" onchange="previewPhoto(this)">
+      </label>
+      <label class="btn btn-outline btn-sm" style="min-height:44px;display:inline-flex;align-items:center;gap:6px;cursor:pointer">
+        <i class="bi bi-image"></i> Galería
+        <input type="file" accept="image/*" style="display:none" onchange="previewPhoto(this)">
+      </label>
     </div>
-    <div style="margin-bottom:1rem">
-      <label style="display:block;font-weight:600;margin-bottom:4px">Precio *</label>
-      <input type="number" id="prod-precio" inputmode="numeric" style="width:100%;min-height:44px">
-    </div>
-    <div style="margin-bottom:1rem">
-      <label style="display:block;font-weight:600;margin-bottom:4px">Unidad</label>
-      <input type="text" id="prod-unidad" placeholder="unidad" style="width:100%;min-height:44px">
-    </div>
-    <div id="prod-err" style="display:none;color:#dc2626;font-size:.85rem;margin-bottom:.75rem;font-weight:600"></div>
-    <div style="display:flex;gap:8px;justify-content:space-between;position:sticky;bottom:0;background:#fff;padding-top:10px">
-      <button type="button" id="btn-del-prod" class="btn btn-outline" style="color:#dc2626;border-color:#fca5a5;min-height:44px" onclick="deleteProd()"><i class="bi bi-trash"></i> Eliminar</button>
-      <button type="button" class="btn btn-accent" style="background:#0876A8;color:#fff;border:none;padding:0 20px;border-radius:8px;font-weight:600;min-height:44px;cursor:pointer" onclick="saveProd()"><i class="bi bi-check2"></i> Guardar</button>
+    <img id="photo-preview" style="display:none;width:100%;max-height:220px;object-fit:contain;border-radius:10px;background:#f8fafc;margin-bottom:1rem" alt="Vista previa">
+    <div id="photo-err" style="display:none;color:#dc2626;font-size:.85rem;margin-bottom:.75rem;font-weight:600"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button type="button" class="btn btn-outline" onclick="closePhotoModal()">Cancelar</button>
+      <button type="button" class="btn btn-accent" style="background:#0876A8;color:#fff;border:none;padding:0 20px;border-radius:8px;font-weight:600;min-height:44px;cursor:pointer" onclick="uploadPhoto()"><i class="bi bi-cloud-upload"></i> Guardar foto</button>
     </div>
   </div>
 </div>
 
 <script>
 let allProds = [];
+let selectedFile = null;
 async function loadProds() {
   const res = await fetch('/api/products.php?action=list', { cache: 'no-store' });
   const data = await res.json();
@@ -113,7 +113,7 @@ function filterProds() {
       <td><strong>${esc(p.nombre)}</strong></td>
       <td>${esc(p.categoria||'General')}</td>
       <td style="font-weight:700;color:#20AFA3">₲ ${Number(p.precio||0).toLocaleString('es-PY')}</td>
-      <td style="text-align:right"><button class="btn btn-outline btn-sm" onclick="openProdModal(${p.id})"><i class="bi bi-pencil"></i> Editar</button></td>
+      <td style="text-align:right"><button class="btn btn-outline btn-sm" onclick="openPhotoModal(${p.id},'${esc(p.nombre)}')"><i class="bi bi-camera"></i> Foto</button></td>
     </tr>`).join('');
   mlist.innerHTML = list.map(p => `
     <div class="prod-m-row">
@@ -123,46 +123,40 @@ function filterProds() {
         <div class="prod-m-meta">${esc(p.categoria||'General')}</div>
         <div class="prod-m-price">₲ ${Number(p.precio||0).toLocaleString('es-PY')}</div>
       </div>
-      <button class="btn btn-outline btn-sm" style="min-height:44px" onclick="openProdModal(${p.id})">Editar</button>
+      <button class="btn btn-outline btn-sm" style="min-height:44px" onclick="openPhotoModal(${p.id},'${esc(p.nombre)}')"><i class="bi bi-camera"></i> Foto</button>
     </div>`).join('');
 }
-function openProdModal(id) {
-  const p = allProds.find(x => x.id == id) || {};
-  document.getElementById('prod-modal-title').textContent = id ? 'Editar producto' : 'Nuevo producto';
-  document.getElementById('prod-id').value = id || 0;
-  document.getElementById('prod-nombre').value = p.nombre || '';
-  document.getElementById('prod-precio').value = p.precio || '';
-  document.getElementById('prod-unidad').value = p.unidad || 'unidad';
-  document.getElementById('btn-del-prod').style.display = id ? 'inline-flex' : 'none';
-  document.getElementById('prod-err').style.display = 'none';
-  document.getElementById('overlay-product').style.display = 'flex';
+function openPhotoModal(id, nombre) {
+  selectedFile = null;
+  document.getElementById('photo-prod-id').value = id;
+  document.getElementById('photo-modal-title').textContent = nombre;
+  document.getElementById('photo-preview').style.display = 'none';
+  document.getElementById('photo-err').style.display = 'none';
+  document.getElementById('overlay-photo').style.display = 'flex';
 }
-function closeProdModal() { document.getElementById('overlay-product').style.display = 'none'; }
-async function saveProd() {
-  const id = document.getElementById('prod-id').value;
+function closePhotoModal() { document.getElementById('overlay-photo').style.display = 'none'; }
+function previewPhoto(input) {
+  if (!input.files || !input.files[0]) return;
+  selectedFile = input.files[0];
+  const img = document.getElementById('photo-preview');
+  img.src = URL.createObjectURL(selectedFile);
+  img.style.display = 'block';
+}
+async function uploadPhoto() {
+  if (!selectedFile) { alert('Seleccioná o sacá una foto primero.'); return; }
   const fd = new FormData();
-  fd.append('action', id > 0 ? 'update' : 'create');
-  fd.append('id', id);
-  fd.append('nombre', document.getElementById('prod-nombre').value);
-  fd.append('precio', document.getElementById('prod-precio').value);
-  fd.append('unidad', document.getElementById('prod-unidad').value);
+  fd.append('action', 'upload_photo');
+  fd.append('id', document.getElementById('photo-prod-id').value);
+  fd.append('foto', selectedFile);
   try {
     const res = await fetch('/api/products.php', { method: 'POST', body: fd });
     const data = await res.json();
-    if (!data.success) throw new Error(data.error || 'Error al guardar');
-    closeProdModal(); loadProds();
+    if (!data.success) throw new Error(data.error || 'Error al subir foto');
+    closePhotoModal(); loadProds();
   } catch (e) {
-    const err = document.getElementById('prod-err');
+    const err = document.getElementById('photo-err');
     err.textContent = e.message; err.style.display = 'block';
   }
-}
-async function deleteProd() {
-  const id = document.getElementById('prod-id').value;
-  if (!id || !confirm('¿Seguro que querés eliminar este producto del catálogo?')) return;
-  const fd = new FormData();
-  fd.append('action', 'delete'); fd.append('id', id);
-  await fetch('/api/products.php', { method: 'POST', body: fd });
-  closeProdModal(); loadProds();
 }
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 loadProds();
