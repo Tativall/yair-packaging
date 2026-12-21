@@ -68,6 +68,13 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
   #filter-chips{flex-wrap:nowrap !important;overflow-x:auto !important;justify-content:flex-start !important;scrollbar-width:none !important;-webkit-overflow-scrolling:touch !important;position:sticky !important;top:56px !important;z-index:30 !important;height:56px !important;align-items:center !important}
   #filter-chips::-webkit-scrollbar{display:none !important}
   #filter-chips .chip{flex-shrink:0 !important;white-space:nowrap !important}
+  #chat-window.open{position:fixed !important;inset:0 !important;width:100% !important;max-width:100% !important;height:100dvh !important;max-height:100dvh !important;border-radius:0 !important;z-index:9999 !important;display:flex !important;flex-direction:column !important}
+  #chat-window.open .chat-messages{flex:1 !important;overflow-y:auto !important}
+  #chat-window.open .chat-input-area{margin-top:auto !important}
+  #chat-fab{width:56px !important;height:56px !important}
+  body:has(#chat-window.open) #chat-fab,body:has(#side-menu.open) #chat-fab,body:has(.overlay.open) #chat-fab{display:none !important}
+  .overlay .modal,.modal{max-height:90dvh !important;overflow-y:auto !important}
+  .overlay .modal .form-group:last-of-type,.modal .form-group:last-of-type{margin-bottom:0.5rem !important}
 }
 @media (min-width: 900px) {
   .hamburger-btn, .side-close, .sidebar-overlay { display: none !important; }
