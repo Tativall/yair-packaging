@@ -423,6 +423,8 @@ function filterCat(cat, btn) {
 function renderCatalog() {
   let filtered = allProducts;
   if (currentFilter !== 'all') filtered = allProducts.filter(p => p.categoria === currentFilter);
+  const q = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+  if (q) filtered = filtered.filter(p => (p.nombre || '').toLowerCase().includes(q) || (p.codigo || '').toLowerCase().includes(q) || (p.categoria || '').toLowerCase().includes(q));
 
   const catColors = {};
   const container = document.getElementById('catalog-content');
