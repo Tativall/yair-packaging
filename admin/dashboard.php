@@ -2,35 +2,22 @@
 // =====================================================
 // admin/dashboard.php — Panel principal
 // =====================================================
+require_once '../config/pg.php';
 require_once '../config/supabase.php';
 requireAdmin();
 
-// Stats rápidas desde Supabase
-$prods       = supabase('GET', 'productos?select=id&activo=eq.true');
-$totalProds  = count($prods);
-
-$allOrders   = supabase('GET', 'pedidos?select=id,estado,created_at');
-$totalOrders = count($allOrders);
-$newOrders   = count(array_filter($allOrders, fn($r) => $r['estado'] === 'nuevo'));
-
-$hoy         = date('Y-m-d');
-$todayOrders = count(array_filter($allOrders, fn($r) => str_starts_with($r['created_at'] ?? '', $hoy)));
-
-// Últimos 8 pedidos
-$recientes = supabase('GET', 'pedidos?select=codigo,nombre,telefono,producto_nombre,estado,created_at&order=created_at.desc&limit=8');
-foreach ($recientes as &$o) {
-    if (!empty($o['created_at'])) {
-        $dt = new DateTime($o['created_at']);
-        $o['fecha'] = $dt->format('d/m H:i');
-    }
+$pdo = getPgConnection();
+$totalProds  = 0;
+if ($pdo) {
+    try {
+        $totalProds = (int)$pdo->query("SELECT COUNT(*) FROM productos WHERE activo = true AND eliminado_en IS NULL")->fetchColumn();
+    } catch (Throwable $e) {}
 }
-unset($o);
-
-// Nombre del negocio desde Supabase
-$settingsRows = supabase('GET', 'settings?select=clave,valor');
-$settings = [];
-foreach ($settingsRows as $r) $settings[$r['clave']] = $r['valor'];
-$bizName = $settings['nombre_negocio'] ?? 'Envayair';
+$totalOrders = 0;
+$newOrders   = 0;
+$todayOrders = 0;
+$recientes   = [];
+$bizName     = 'Envayair';
 
 $estadoLabel = ['nuevo'=>'Nuevo','leido'=>'Leído','en_proceso'=>'En proceso','completado'=>'Completado','cancelado'=>'Cancelado'];
 $estadoBadge = ['nuevo'=>'nuevo','leido'=>'leido','en_proceso'=>'proceso','completado'=>'hecho','cancelado'=>'cancelado'];
@@ -41,7 +28,18 @@ $estadoBadge = ['nuevo'=>'nuevo','leido'=>'leido','en_proceso'=>'proceso','compl
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dashboard — <?= htmlspecialchars($bizName) ?></title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <link rel="stylesheet" href="../assets/css/style.css">
+<style>
+  body.admin-body{background:#f1f5f9 !important;color:#0f172a !important;font-family:'Inter',sans-serif !important}
+  .topbar{background:#ffffff !important;color:#0f172a !important;border-bottom:1px solid #e2e8f0 !important}
+  .topbar-logo{color:#0f172a !important}
+  .sidebar{background:#0f172a !important;color:#f8fafc !important}
+  .sidebar-item{color:#cbd5e1 !important}
+  .sidebar-item.active,.sidebar-item:hover{background:#0ea5e9 !important;color:#fff !important}
+  .stat-card,.card{background:#ffffff !important;border:1px solid #e2e8f0 !important;color:#0f172a !important}
+  .stat-card-val{color:#0f172a !important}
+</style>
 
   <script>if(localStorage.getItem("theme")==="light") document.documentElement.setAttribute("data-theme","light");</script>
 </head>
