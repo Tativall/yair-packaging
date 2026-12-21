@@ -106,7 +106,7 @@ html[data-theme="dark"]{
   .side-menu .side-text, .side-menu .side-info-label { color: #cbd5e1 !important; }
   .side-menu .side-section-title, .side-menu .side-info-val, .side-menu .side-logo-name { color: #ffffff !important; }
   .catalog-bg { padding-left: 270px; }
-  .topbar { left: 270px !important; width: calc(100% - 270px) !important; }
+  .topbar { left: 270px !important; right: 0 !important; width: auto !important; max-width: none !important; }
 }
 .empty-state{text-align:center;padding:4rem 1rem;color:var(--muted)}
 .empty-state .big{font-size:3.5rem;margin-bottom:.75rem}
@@ -163,13 +163,9 @@ html[data-theme="dark"]{
     <!-- Horario -->
     <div class="side-section">
       <div class="side-section-title">🕐 Horario de atención</div>
-      <div class="side-info-row">
-        <span class="side-info-label">Lunes a Viernes</span>
-        <span class="side-info-val"><?= htmlspecialchars($horario) ?></span>
-      </div>
-      <div class="side-info-row">
-        <span class="side-info-label">Sábados</span>
-        <span class="side-info-val">8:00 - 12:00</span>
+      <div class="side-info-row" style="gap:8px;align-items:flex-start">
+        <span class="side-info-label" style="white-space:nowrap">Lunes a Viernes</span>
+        <span class="side-info-val" style="text-align:right"><?= htmlspecialchars($horario) ?></span>
       </div>
     </div>
 
@@ -183,13 +179,15 @@ html[data-theme="dark"]{
           <div class="side-contact-val">+<?= htmlspecialchars($whatsapp) ?></div>
         </div>
       </a>
-      <a href="mailto:<?= htmlspecialchars($settings['email_contacto'] ?? '') ?>" class="side-contact-btn side-email">
+      <?php if (!empty($settings['email_contacto'])): ?>
+      <a href="mailto:<?= htmlspecialchars($settings['email_contacto']) ?>" class="side-contact-btn side-email">
         <span>📧</span>
         <div>
           <div class="side-contact-label">Email</div>
-          <div class="side-contact-val"><?= htmlspecialchars($settings['email_contacto'] ?? '') ?></div>
+          <div class="side-contact-val"><?= htmlspecialchars($settings['email_contacto']) ?></div>
         </div>
       </a>
+      <?php endif; ?>
     </div>
 
     <!-- Ubicación -->
@@ -214,7 +212,7 @@ html[data-theme="dark"]{
   </div>
 
   <div class="side-menu-footer">
-    <div style="font-size:.75rem;color:rgba(178,165,159,.5);text-align:center">© 2025 <?= htmlspecialchars($bizName) ?></div>
+    <div style="font-size:.75rem;color:rgba(178,165,159,.5);text-align:center">© <?= date('Y') ?> <?= htmlspecialchars($bizName) ?></div>
   </div>
 </div>
 
@@ -279,10 +277,6 @@ html[data-theme="dark"]{
     <div style="margin-top:.5rem;font-size:.78rem;opacity:.8">© <?= date('Y') ?> <?= htmlspecialchars($bizName) ?>. Todos los derechos reservados.</div>
   </footer>
 </div>
-
-<footer>
-  <p>© 2025 <span><?= htmlspecialchars($bizName) ?></span> — <?= htmlspecialchars($direccion) ?></p>
-</footer>
 
 <!-- MODAL PEDIDO -->
 <div class="overlay" id="overlay-order">
