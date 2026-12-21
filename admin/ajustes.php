@@ -1,91 +1,42 @@
 <?php
+require_once '../config/pg.php';
 require_once '../config/supabase.php';
 requireAdmin();
-$rows = supabase('GET','settings?select=clave,valor');
-$settings = [];
-foreach ($rows as $r) $settings[$r['clave']] = $r['valor'];
-$bizName   = $settings['nombre_negocio'] ?? 'Envayair';
-$newOrdersRows = supabase('GET','pedidos?estado=eq.nuevo&select=id');
-$newOrders = count($newOrdersRows);
+require_once '_layout.php';
+
+$settings = [
+    'nombre_negocio' => 'Envayair',
+    'slogan'         => 'Embalajes profesionales para tu negocio',
+    'whatsapp'       => '595986537162',
+    'direccion'      => 'Asunción, Paraguay',
+    'horario'        => 'Lun-Vie 8:00-18:00 // Sab 08:00-13:00',
+];
+
+renderAdminStart('Datos del catálogo', 'ajustes');
 ?>
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ajustes — <?= htmlspecialchars($bizName) ?></title>
-<link rel="stylesheet" href="../assets/css/style.css">
-
-  <script>if(localStorage.getItem("theme")==="light") document.documentElement.setAttribute("data-theme","light");</script>
-</head>
-<body class="admin-body">
-<div class="topbar">
-  <button class="hamburger-btn" onclick="document.querySelector('.sidebar').classList.toggle('open')" aria-label="Menú"><span></span><span></span><span></span></button>
-  <a href="../index.php" class="topbar-logo"><?= htmlspecialchars($bizName) ?></a>
-  <div class="topbar-actions">
-      <button class="btn btn-ghost btn-sm" onclick="toggleTheme()" title="Tema">🌓</button>
-    <a href="../index.php" class="btn btn-ghost btn-sm" target="_blank">Ver catálogo</a>
-    <a href="logout.php" class="btn btn-ghost btn-sm">Salir</a>
+<div class="page-header" style="margin-bottom:1.25rem">
+  <h1 style="font-size:1.4rem;font-weight:700;margin:0">Datos del catálogo</h1>
+</div>
+<div class="card" style="padding:1.5rem;max-width:560px">
+  <div style="margin-bottom:1rem">
+    <label style="display:block;font-weight:600;margin-bottom:4px">Nombre del negocio</label>
+    <input type="text" value="<?= htmlspecialchars($settings['nombre_negocio']) ?>" style="width:100%" readonly>
+  </div>
+  <div style="margin-bottom:1rem">
+    <label style="display:block;font-weight:600;margin-bottom:4px">Eslogan</label>
+    <input type="text" value="<?= htmlspecialchars($settings['slogan']) ?>" style="width:100%" readonly>
+  </div>
+  <div style="margin-bottom:1rem">
+    <label style="display:block;font-weight:600;margin-bottom:4px">WhatsApp</label>
+    <input type="text" value="<?= htmlspecialchars($settings['whatsapp']) ?>" style="width:100%" readonly>
+  </div>
+  <div style="margin-bottom:1rem">
+    <label style="display:block;font-weight:600;margin-bottom:4px">Dirección</label>
+    <input type="text" value="<?= htmlspecialchars($settings['direccion']) ?>" style="width:100%" readonly>
+  </div>
+  <div style="margin-bottom:.5rem">
+    <label style="display:block;font-weight:600;margin-bottom:4px">Horario</label>
+    <input type="text" value="<?= htmlspecialchars($settings['horario']) ?>" style="width:100%" readonly>
   </div>
 </div>
-<div class="admin-layout">
-  <div class="sidebar">
-    <div class="sidebar-section">Principal</div>
-    <a href="dashboard.php" class="sidebar-item"><span>📊</span> Dashboard</a>
-    <a href="productos.php" class="sidebar-item"><span>📦</span> Productos</a>
-    <a href="pedidos.php" class="sidebar-item">
-      <span>🛒</span> Pedidos
-      <?php if ($newOrders > 0): ?><span class="sidebar-badge"><?= $newOrders ?></span><?php endif; ?>
-    </a>
-    <div class="sidebar-section">Configuración</div>
-    <a href="ajustes.php" class="sidebar-item active"><span>⚙️</span> Ajustes</a>
-  </div>
-  <div class="admin-content">
-    <div class="page-title">Ajustes</div>
-    <div class="page-sub">Configuración del negocio y del sistema</div>
-
-    <!-- INFO NEGOCIO -->
-    <div class="card" style="margin-bottom:1.25rem">
-      <div class="card-header"><div class="card-title">Información del negocio</div></div>
-      <div class="form-row">
-        <div class="form-group"><label>Nombre del negocio</label><input type="text" id="set-nombre_negocio" value="<?= htmlspecialchars($settings['nombre_negocio'] ?? '') ?>" /></div>
-        <div class="form-group"><label>Eslogan</label><input type="text" id="set-slogan" value="<?= htmlspecialchars($settings['slogan'] ?? '') ?>" /></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>WhatsApp (con código de país)</label><input type="text" id="set-whatsapp" value="<?= htmlspecialchars($settings['whatsapp'] ?? '') ?>" placeholder="595986537162" /></div>
-        <div class="form-group"><label>Email de contacto</label><input type="text" id="set-email_contacto" value="<?= htmlspecialchars($settings['email_contacto'] ?? '') ?>" /></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>Email para recibir pedidos</label><input type="text" id="set-email_pedidos" value="<?= htmlspecialchars($settings['email_pedidos'] ?? '') ?>" /></div>
-        <div class="form-group"><label>Dirección</label><input type="text" id="set-direccion" value="<?= htmlspecialchars($settings['direccion'] ?? '') ?>" /></div>
-      </div>
-      <div class="form-group"><label>Horario de atención</label><input type="text" id="set-horario" value="<?= htmlspecialchars($settings['horario'] ?? '') ?>" placeholder="Lun-Vie 8:00-18:00 / Sab 08:00-13:00" /></div>
-      <button class="btn btn-accent" onclick="saveSettings()">💾 Guardar ajustes</button>
-    </div>
-
-    <!-- SEGURIDAD -->
-    <div class="card" style="margin-bottom:1.25rem">
-      <div class="card-header"><div class="card-title">🔐 Seguridad</div></div>
-      <div class="form-row">
-        <div class="form-group"><label>Nueva contraseña</label><input type="password" id="set-pass" placeholder="Mínimo 6 caracteres" /></div>
-        <div class="form-group"><label>Confirmar contraseña</label><input type="password" id="set-pass2" placeholder="Repetir contraseña" /></div>
-      </div>
-      <button class="btn btn-primary" onclick="changePassword()">Cambiar contraseña</button>
-    </div>
-
-    <!-- INFO SISTEMA -->
-    <div class="card">
-      <div class="card-header"><div class="card-title">ℹ️ Información del sistema</div></div>
-      <div style="font-size:.88rem;color:var(--muted);line-height:2">
-        <p><strong>Sistema:</strong> Envayair Catálogo v1.0</p>
-        <p><strong>Desarrollado por:</strong> Sistema personalizado</p>
-        <p><strong>Base de datos:</strong> MySQL/MariaDB</p>
-        <p><strong>Backend:</strong> PHP 8+</p>
-        <p style="margin-top:1rem"><strong>Credencial de acceso admin:</strong> usuario <code style="background:var(--bg);padding:2px 6px;border-radius:4px">admin</code></p>
-      </div>
-    </div>
-  </div>
-</div>
-<script src="../assets/js/admin.js"></script>
-</body>
-</html>
+<?php renderAdminEnd(); ?>

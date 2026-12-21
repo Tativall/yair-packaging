@@ -163,7 +163,7 @@ html[data-theme="light"],:root{
           <div class="side-contact-val">+<?= htmlspecialchars($whatsapp) ?></div>
         </div>
       </a>
-      <?php if (!empty($settings['email_contacto'])): ?>
+      <?php if (false && !empty($settings['email_contacto'])): ?>
       <a href="mailto:<?= htmlspecialchars($settings['email_contacto']) ?>" class="side-contact-btn side-email">
         <span>📧</span>
         <div>

@@ -4,7 +4,7 @@ require_once '../config/supabase.php';
 
 // Si ya está autenticado ir al dashboard
 if (isAdminLoggedIn()) {
-    header('Location: dashboard.php');
+    header('Location: productos.php');
     exit;
 }
 
@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     if ($ok) {
         loginAdmin();
-        header('Location: dashboard.php');
+        header('Location: productos.php');
         exit;
     }
     $error = 'Usuario o contraseña incorrectos.';
