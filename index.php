@@ -1,6 +1,11 @@
 <?php
 require_once __DIR__ . '/config/pg.php';
 $settings = [];
+$settingsFile = __DIR__ . '/config/catalog_settings.json';
+if (file_exists($settingsFile)) {
+    $savedSettings = json_decode(file_get_contents($settingsFile), true);
+    if (is_array($savedSettings)) $settings = $savedSettings;
+}
 $totalProds = 0;
 $pdo = getPgConnection();
 if ($pdo) {
