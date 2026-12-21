@@ -74,7 +74,9 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
   #chat-fab{width:56px !important;height:56px !important}
   body:has(#chat-window.open) #chat-fab,body:has(#side-menu.open) #chat-fab,body:has(.overlay.open) #chat-fab{display:none !important}
   .overlay .modal,.modal{max-height:90dvh !important;overflow-y:auto !important}
-  .overlay .modal .form-group:last-of-type,.modal .form-group:last-of-type{margin-bottom:0.5rem !important}
+  #overlay-order .modal .form-row{margin-bottom:0 !important;gap:0 !important}
+  #overlay-order .modal .form-group{margin-bottom:16px !important}
+  #overlay-order .modal .modal-footer{position:sticky !important;bottom:0 !important;background:var(--bg-card, #ffffff) !important;padding-top:12px !important;padding-bottom:4px !important;margin-top:8px !important;z-index:5 !important}
 }
 @media (min-width: 900px) {
   .hamburger-btn, .side-close, .sidebar-overlay { display: none !important; }
@@ -283,7 +285,7 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
     <div class="form-row">
       <div class="form-group">
         <label>Cantidad aprox.</label>
-        <input type="text" id="order-qty" placeholder="Ej: 500/mes" inputmode="numeric" />
+        <input type="text" id="order-qty" placeholder="Ej: 500/mes" />
       </div>
       <div class="form-group">
         <label>Medida/Tamaño</label>
