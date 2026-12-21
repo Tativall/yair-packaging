@@ -61,8 +61,8 @@ html[data-theme="light"],:root{
 .filter-chips{background:var(--bg-card) !important;border-bottom:1px solid var(--border) !important}
 .product-card,.modal,.contact-strip{background:var(--bg-card) !important;border:1px solid var(--border) !important;color:var(--text) !important}
 .product-name,.section-title{color:var(--text) !important}
-.product-card .product-price{color:var(--price-color) !important}
-.product-card .product-unit,.product-card .product-foot span,.section-sub{color:#5b6b7f !important}
+.product-card .product-price{color:var(--price-color) !important;text-shadow:none !important;filter:none !important}
+.product-card .product-unit,.product-card .product-foot span,.product-card .product-price span,.section-sub{color:#5b6b7f !important;opacity:1 !important}
 .hamburger-btn span{background:#0f172a !important}
 .hero-actions{margin-top:12px !important}
 .btn-whatsapp{background:#20AFA3 !important;border-color:#20AFA3 !important;color:#ffffff !important}
