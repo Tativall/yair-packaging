@@ -11,6 +11,10 @@ $pdo = getPgConnection();
 $ofertasActivas = [];
 if ($pdo) {
     try {
+        $rowsSet = $pdo->query("SELECT clave, valor FROM catalog_settings")->fetchAll();
+        foreach ($rowsSet as $r) $settings[$r['clave']] = $r['valor'];
+    } catch (Throwable $e) {}
+    try {
         $totalProds = (int)$pdo->query("SELECT COUNT(*) FROM productos WHERE activo = true AND eliminado_en IS NULL")->fetchColumn();
         $tzNow = (new DateTime('now', new DateTimeZone('America/Asuncion')))->format('Y-m-d H:i:s');
         $stmtOf = $pdo->prepare("SELECT o.*, p.nombre AS producto_nombre, p.precio_venta, p.unidad, COALESCE(s.stock, 0) AS stock FROM ofertas o JOIN productos p ON p.id = o.producto_id LEFT JOIN stock_actual s ON p.id = s.producto_id WHERE o.activo = true AND o.eliminado_en IS NULL AND p.activo = true AND p.eliminado_en IS NULL AND (o.fecha_inicio IS NULL OR o.fecha_inicio <= ?) AND (o.fecha_fin IS NULL OR o.fecha_fin >= ?) ORDER BY o.id DESC");

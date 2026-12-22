@@ -4,7 +4,7 @@ require_once '../config/supabase.php';
 requireAdmin();
 require_once '_layout.php';
 
-$settingsFile = __DIR__ . '/../config/catalog_settings.json';
+$pdo = getPgConnection();
 $settings = [
     'nombre_negocio' => 'Envayair',
     'slogan'         => 'Embalajes profesionales para tu negocio',
@@ -12,9 +12,12 @@ $settings = [
     'direccion'      => 'Asunción, Paraguay',
     'horario'        => 'Lun-Vie 8:00-18:00 // Sab 08:00-13:00',
 ];
-if (file_exists($settingsFile)) {
-    $saved = json_decode(file_get_contents($settingsFile), true);
-    if (is_array($saved)) $settings = array_merge($settings, $saved);
+if ($pdo) {
+    try {
+        $pdo->exec("CREATE TABLE IF NOT EXISTS catalog_settings (clave VARCHAR(64) PRIMARY KEY, valor TEXT)");
+        $rows = $pdo->query("SELECT clave, valor FROM catalog_settings")->fetchAll();
+        foreach ($rows as $r) $settings[$r['clave']] = $r['valor'];
+    } catch (Throwable $e) {}
 }
 
 $msg = '';
@@ -27,10 +30,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'direccion'      => trim($_POST['direccion'] ?? ''),
         'horario'        => trim($_POST['horario'] ?? ''),
     ];
-    if (@file_put_contents($settingsFile, json_encode($settings, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)) !== false) {
-        $msg = 'Datos del catálogo guardados correctamente.';
+    if ($pdo) {
+        try {
+            $stmt = $pdo->prepare("INSERT INTO catalog_settings (clave, valor) VALUES (?, ?) ON CONFLICT (clave) DO UPDATE SET valor = EXCLUDED.valor");
+            foreach ($settings as $k => $v) $stmt->execute([$k, $v]);
+            $msg = 'Datos del catálogo guardados correctamente en PostgreSQL.';
+        } catch (Throwable $e) {
+            $err = 'Error al guardar: ' . $e->getMessage();
+        }
     } else {
-        $err = 'No se pudieron guardar los datos.';
+        $err = 'No hay conexión a PostgreSQL.';
     }
 }
 
