@@ -9,11 +9,13 @@ $action = $_GET['action'] ?? $_POST['action'] ?? 'list';
 if ($pdo) {
     try {
         if ($action === 'list') {
+            require_once __DIR__ . '/../config/r2.php';
             $active = ($_GET['active'] ?? '') === '1';
-            $sql = "SELECT p.id, p.codigo, p.nombre, p.unidad, p.precio_venta AS precio, p.precio_mayorista, COALESCE(p.cant_mayorista, 3) AS cant_mayorista, p.activo, COALESCE(c.nombre, 'General') AS categoria, COALESCE(s.stock, 0) AS stock FROM productos p LEFT JOIN categorias c ON p.categoria_id = c.id LEFT JOIN stock_actual s ON p.id = s.producto_id WHERE p.eliminado_en IS NULL";
+            $sql = "SELECT p.id, p.codigo, p.nombre, p.unidad, p.precio_venta AS precio, p.precio_mayorista, COALESCE(p.cant_mayorista, 3) AS cant_mayorista, p.activo, COALESCE(p.foto, '') AS foto, COALESCE(c.nombre, 'General') AS categoria, COALESCE(s.stock, 0) AS stock FROM productos p LEFT JOIN categorias c ON p.categoria_id = c.id LEFT JOIN stock_actual s ON p.id = s.producto_id WHERE p.eliminado_en IS NULL";
             if ($active) $sql .= " AND p.activo = true";
             $sql .= " ORDER BY c.nombre ASC, p.nombre ASC";
             $rows = $pdo->query($sql)->fetchAll();
+            foreach ($rows as &$r) { $r['foto'] = r2Url($r['foto']); }
             echo json_encode(['success' => true, 'products' => $rows], JSON_UNESCAPED_UNICODE);
             exit;
         }
@@ -32,14 +34,20 @@ if ($pdo) {
             if (!$id || empty($_FILES['foto']['tmp_name'])) {
                 http_response_code(400); echo json_encode(['error' => 'ID y foto obligatorios']); exit;
             }
-            $pdo->exec("ALTER TABLE productos ADD COLUMN IF NOT EXISTS foto TEXT");
-            $url = uploadToR2($_FILES['foto']['tmp_name'], $_FILES['foto']['type'] ?: 'image/jpeg', 'productos');
-            if (!$url) {
-                http_response_code(500); echo json_encode(['error' => 'No se pudo subir a R2 (verificá variables R2_*)']); exit;
+            $stmtOld = $pdo->prepare("SELECT foto FROM productos WHERE id = ? AND eliminado_en IS NULL LIMIT 1");
+            $stmtOld->execute([$id]);
+            $oldFoto = $stmtOld->fetchColumn() ?: null;
+
+            $up = uploadToR2($_FILES['foto']['tmp_name'], $_FILES['foto']['type'] ?: 'image/jpeg', 'productos');
+            if (empty($up['ok'])) {
+                http_response_code(500); echo json_encode(['error' => $up['error'] ?? 'Error al subir a R2']); exit;
             }
             $stmt = $pdo->prepare("UPDATE productos SET foto = ? WHERE id = ? AND eliminado_en IS NULL");
-            $stmt->execute([$url, $id]);
-            echo json_encode(['success' => true, 'foto' => $url]);
+            $stmt->execute([$up['key'], $id]);
+            if ($oldFoto && $oldFoto !== $up['key']) {
+                deleteFromR2($oldFoto);
+            }
+            echo json_encode(['success' => true, 'key' => $up['key'], 'foto' => $up['url']]);
             exit;
         }
         if ($action === 'update') {

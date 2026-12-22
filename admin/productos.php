@@ -1,8 +1,12 @@
 <?php
 require_once '../config/pg.php';
+require_once '../config/r2.php';
 require_once '../config/supabase.php';
 requireAdmin();
 require_once '_layout.php';
+
+$r2Status = r2ConfigStatus();
+$r2Ok = !in_array(false, $r2Status, true);
 
 $pdo = getPgConnection();
 $cats = [];
@@ -30,7 +34,9 @@ renderAdminStart('Productos', 'productos');
 
 <div class="page-header" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:1rem">
   <h1 style="font-size:1.4rem;font-weight:700;margin:0">Fotos del catálogo</h1>
-  <span style="font-size:.85rem;color:#64748b">Precios, nombres y stock se gestionan en Envayair</span>
+  <span style="font-size:.82rem;padding:4px 10px;border-radius:20px;font-weight:600;background:<?= $r2Ok?'#dcfce7':'#fee2e2' ?>;color:<?= $r2Ok?'#166534':'#991b1b' ?>">
+    R2: <?= $r2Ok ? 'Variables OK' : 'Faltan: ' . implode(', ', array_keys(array_filter($r2Status, fn($v)=>!$v))) ?>
+  </span>
 </div>
 
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:1rem">
