@@ -389,10 +389,9 @@ html[data-theme="light"],:root{
       <label>Producto de interés</label>
       <input type="text" id="order-product-name" placeholder="¿Qué producto buscás?" />
     </div>
-      <div class="form-group">
-        <label>Cantidad aprox.</label>
-        <input type="text" id="order-qty" placeholder="Ej: 500/mes" />
-      </div>
+    <div class="form-group">
+      <label>Cantidad aprox.</label>
+      <input type="text" id="order-qty" placeholder="Ej: 500/mes" />
     </div>
     <div class="form-group">
       <label>Comentarios</label>
