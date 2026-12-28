@@ -38,7 +38,7 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
 <title><?= htmlspecialchars($bizName) ?> — Catálogo</title>
 <meta name="description" content="<?= htmlspecialchars($slogan) ?>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 <link rel="stylesheet" href="assets/css/chat.css">
 <style>
 /* Extra catalog styles */
@@ -65,8 +65,10 @@ html[data-theme="light"],:root{
 .filter-chips{background:var(--bg-card) !important;border-bottom:1px solid var(--border) !important}
 .product-card,.modal,.contact-strip{background:var(--bg-card) !important;border:1px solid var(--border) !important;color:var(--text) !important}
 .product-name,.section-title{color:var(--text) !important}
-.product-card .product-price{color:#0876A8 !important;font-weight:700 !important;text-shadow:none !important;filter:none !important}
-.product-card .product-unit,.product-card .product-foot span,.product-card .product-price span,.section-sub{color:#475569 !important;opacity:1 !important;font-size:0.8rem !important;font-weight:600 !important}
+.product-card,.product-card *{text-shadow:none !important;filter:none !important}
+.product-card .product-name{color:#0f172a !important}
+.product-card .product-price{color:#0876A8 !important;font-weight:700 !important}
+.product-card .product-unit,.product-card .product-foot span,.product-card .product-price span,.section-sub{color:#475569 !important;opacity:1 !important;font-size:0.85rem !important;font-weight:600 !important}
 .hamburger-btn span{background:#0f172a !important}
 .hero-actions{margin-top:12px !important}
 .btn-whatsapp{background:#20AFA3 !important;border-color:#20AFA3 !important;color:#ffffff !important}
