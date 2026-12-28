@@ -38,7 +38,7 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
 <title><?= htmlspecialchars($bizName) ?> — Catálogo</title>
 <meta name="description" content="<?= htmlspecialchars($slogan) ?>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=7">
+<link rel="stylesheet" href="assets/css/style.css?v=8">
 <link rel="stylesheet" href="assets/css/chat.css">
 <style>
 /* Extra catalog styles */
@@ -85,8 +85,9 @@ html[data-theme="light"],:root{
 .side-info-row{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:.65rem .85rem}
 .side-contact-btn.side-wa{background:rgba(32,175,163,.12) !important;border:1px solid rgba(32,175,163,.35) !important;border-radius:12px !important;padding:.75rem .9rem !important;box-shadow:none !important}
 .side-share-btn{background:#0876A8 !important;color:#ffffff !important;border:none !important;border-radius:10px !important;padding:.7rem 1rem !important;font-weight:600 !important;box-shadow:none !important}
-.side-share-url{display:flex !important;gap:6px !important;width:100% !important;margin-top:.6rem !important}
-.side-share-url input{min-width:0 !important;flex:1 !important}
+.side-share-url{display:none;gap:6px;width:100%;margin-top:.6rem}
+.side-share-url.open{display:flex}
+.side-share-url input{min-width:0 !important;flex:1 !important;color:#f8fafc !important}
 .side-share-url button{flex-shrink:0 !important;white-space:nowrap !important}
 @media (min-width: 769px) { #theme-btn { display: none !important; } }
 [data-theme="light"] .filter-chips{background:#ffffff !important;border-bottom:1px solid #e2e8f0 !important}
@@ -551,26 +552,37 @@ function closeSidebar() {
 }
 function shareCatalog() {
   const url = window.location.origin + '/catalogo';
-  if (navigator.share) {
-    navigator.share({ title: '<?= htmlspecialchars($bizName) ?>', text: 'Mirá nuestro catálogo de embalajes', url });
-  } else {
-    const box = document.getElementById('share-url-box');
+  const box = document.getElementById('share-url-box');
+  const isOpen = box.classList.toggle('open');
+  box.style.display = isOpen ? 'flex' : 'none';
+  if (isOpen) {
     document.getElementById('share-url-input').value = url;
-    box.style.display = box.style.display === 'none' ? 'flex' : 'none';
-    closeSidebar();
+    if (navigator.share) {
+      navigator.share({ title: '<?= htmlspecialchars($bizName) ?>', text: 'Mirá nuestro catálogo de embalajes', url }).catch(()=>{});
+    }
   }
 }
 function copyUrl() {
   const input = document.getElementById('share-url-input');
-  input.select();
-  document.execCommand('copy');
+  const btn = document.querySelector('#share-url-box button');
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(input.value).catch(()=>{});
+  } else {
+    input.select();
+    document.execCommand('copy');
+  }
+  if (btn) {
+    const orig = btn.textContent;
+    btn.textContent = '¡Copiado!';
+    setTimeout(() => { btn.textContent = orig; }, 2000);
+  }
   showToast('✅ Enlace copiado!');
 }
 </script>
 
 <!-- CHAT WIDGET -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="assets/js/chat-widget.js"></script>
+<script src="assets/js/chat-widget.js?v=8"></script>
 
 </body>
 </html>
