@@ -67,8 +67,8 @@ html[data-theme="light"],:root{
 .product-name,.section-title{color:var(--text) !important}
 .product-card,.product-card *{text-shadow:none !important;filter:none !important}
 .product-card .product-name{color:#0f172a !important}
-.product-card .product-price{color:#0876A8 !important;font-weight:700 !important}
-.product-card .product-unit,.product-card .product-foot span,.product-card .product-price span,.section-sub{color:#475569 !important;opacity:1 !important;font-size:0.85rem !important;font-weight:600 !important}
+.product-card .price,.product-card .product-price{color:#0876A8 !important;font-weight:700 !important}
+.product-card .price small,.product-card .product-unit,.product-card .product-foot span,.product-card .product-price span,.section-sub{color:#475569 !important;opacity:1 !important;font-size:0.85rem !important;font-weight:600 !important}
 .hamburger-btn span{background:#0f172a !important}
 .hero-actions{margin-top:12px !important}
 .btn-whatsapp{background:#20AFA3 !important;border-color:#20AFA3 !important;color:#ffffff !important}
@@ -295,9 +295,9 @@ html[data-theme="light"],:root{
             <div>
               <?php if ($of['tipo'] === 'precio_rebajado' && $of['precio_oferta'] !== null): ?>
                 <div style="font-size:.72rem;text-decoration:line-through;color:#64748b">₲ <?= number_format((float)$of['precio_venta'],0,',','.') ?></div>
-                <div class="product-price">₲ <?= number_format((float)$of['precio_oferta'],0,',','.') ?></div>
+                <div class="price">₲ <?= number_format((float)$of['precio_oferta'],0,',','.') ?> <small>/<?= htmlspecialchars($of['unidad'] ?: 'unidad') ?></small></div>
               <?php else: ?>
-                <div class="product-price">₲ <?= number_format((float)$of['precio_venta'],0,',','.') ?></div>
+                <div class="price">₲ <?= number_format((float)$of['precio_venta'],0,',','.') ?> <small>/<?= htmlspecialchars($of['unidad'] ?: 'unidad') ?></small></div>
               <?php endif; ?>
             </div>
             <button class="btn btn-accent btn-sm" onclick="event.stopPropagation();openOrderModal(<?= (int)$of['producto_id'] ?>,'<?= htmlspecialchars(addslashes($of['producto_nombre'])) ?>')"><?= $dispOf?'Pedir':'Consultar' ?></button>
@@ -481,7 +481,7 @@ function renderCard(p) {
       <div class="product-desc">${esc(p.descripcion||'')}</div>
       ${sizes?`<div class="product-sizes">${sizes}</div>`:''}
       <div class="product-footer">
-        <div><div class="price-label">Desde</div><div class="price">₲ ${precio} <small>/${p.unidad||'unid'}</small></div></div>
+        <div><div class="price-label">Desde</div><div class="price">₲ ${precio} <small>/${esc(p.unidad||'unidad')}</small></div></div>
         <button class="btn btn-accent btn-sm" onclick="event.stopPropagation();openOrderModal(${p.id},'${esc(p.nombre)}')">Pedir</button>
       </div>
     </div>
