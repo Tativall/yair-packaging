@@ -428,10 +428,12 @@ html[data-theme="light"],:root{
     <div class="form-group">
       <label>Producto de interés</label>
       <input type="text" id="order-product-name" placeholder="¿Qué producto buscás?" />
+      <div id="order-offer-box" style="display:none;margin-top:8px;padding:10px 12px;border-radius:10px;background:#f0fdf4;border:1px solid #bbf7d0;font-size:.82rem;color:#166534"></div>
     </div>
     <div class="form-group">
       <label>Cantidad aprox.</label>
-      <input type="text" id="order-qty" placeholder="Ej: 500/mes" />
+      <input type="text" id="order-qty" placeholder="Ej: 10" oninput="updateOrderCalc()" />
+      <div id="order-calc-box" style="display:none;margin-top:6px;padding:8px 10px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0;font-size:.82rem;color:#0f172a"></div>
     </div>
     <div class="form-group">
       <label>Comentarios</label>
@@ -448,6 +450,28 @@ html[data-theme="light"],:root{
 let allProducts = [];
 let currentFilter = 'all';
 const activeOfferIds = new Set(<?= json_encode(array_map(fn($o) => (int)$o['producto_id'], $ofertasActivas)) ?>);
+const activeOffersMap = <?= json_encode(array_reduce($ofertasActivas, function($acc, $o) {
+    $base = (float)$o['precio_venta'];
+    $final = $base;
+    $label = 'OFERTA';
+    if ($o['tipo'] === 'porcentaje' && $o['porcentaje_descuento'] !== null) {
+        $final = round($base * (1 - ((float)$o['porcentaje_descuento'] / 100)));
+        $label = (float)$o['porcentaje_descuento'] . '% OFF';
+    } elseif ($o['tipo'] === 'precio_fijo' && $o['precio_oferta'] !== null) {
+        $final = (float)$o['precio_oferta'];
+    } elseif ($o['tipo'] === '2x1') {
+        $label = '2x1';
+    }
+    $acc[(int)$o['producto_id']] = [
+        'tipo' => $o['tipo'],
+        'label' => $label,
+        'base' => $base,
+        'final' => $final,
+        'min' => max(1, (int)($o['cantidad_minima'] ?? 1)),
+        'unidad' => $o['unidad'] ?: 'unidad',
+    ];
+    return $acc;
+}, []), JSON_UNESCAPED_UNICODE) ?>;
 
 async function loadProducts() {
   try {
@@ -579,11 +603,42 @@ function renderCard(p) {
   </div>`;
 }
 
+function updateOrderCalc() {
+  const pid = Number(document.getElementById('order-product-id').value || 0);
+  const of = activeOffersMap[pid];
+  const calcBox = document.getElementById('order-calc-box');
+  if (!of || !calcBox) { if (calcBox) calcBox.style.display = 'none'; return; }
+  const qty = parseInt(document.getElementById('order-qty').value, 10) || 0;
+  if (qty <= 0) { calcBox.style.display = 'none'; return; }
+  calcBox.style.display = 'block';
+  if (qty >= of.min) {
+    const total = qty * of.final;
+    const ahorro = Math.max(0, qty * (of.base - of.final));
+    calcBox.innerHTML = `<div><strong>Total con oferta:</strong> ₲ ${total.toLocaleString('es-PY')} (₲ ${of.final.toLocaleString('es-PY')} c/u)</div>` +
+      (ahorro > 0 ? `<div style="color:#16a34a;font-weight:700">¡Ahorrás ₲ ${ahorro.toLocaleString('es-PY')}!</div>` : '');
+  } else {
+    const total = qty * of.base;
+    const faltan = of.min - qty;
+    calcBox.innerHTML = `<div><strong>Total normal:</strong> ₲ ${total.toLocaleString('es-PY')} (₲ ${of.base.toLocaleString('es-PY')} c/u)</div>` +
+      `<div style="color:#d97706;font-weight:600">Te faltan ${faltan} ${of.unidad}(s) para activar la oferta (${of.label}).</div>`;
+  }
+}
 function openOrderModal(id, name) {
   document.getElementById('order-product-id').value   = id||'';
   document.getElementById('order-product-name').value = name||'';
   ['order-name','order-phone','order-email','order-company','order-qty'].forEach(i=>document.getElementById(i).value='');
   document.getElementById('order-notes').value='';
+  const ofBox = document.getElementById('order-offer-box');
+  const calcBox = document.getElementById('order-calc-box');
+  if (calcBox) calcBox.style.display = 'none';
+  const of = activeOffersMap[Number(id)];
+  if (of && ofBox) {
+    ofBox.style.display = 'block';
+    ofBox.innerHTML = `<div><strong>🔥 ${of.label}</strong> — ${of.min > 1 ? `Desde ${of.min} ${of.unidad}(s)` : 'Desde la 1ra unidad'}</div>` +
+      `<div>Normal: <span style="text-decoration:line-through">₲ ${of.base.toLocaleString('es-PY')}</span> · <strong>Oferta: ₲ ${of.final.toLocaleString('es-PY')}</strong></div>`;
+  } else if (ofBox) {
+    ofBox.style.display = 'none';
+  }
   document.getElementById('overlay-order').classList.add('open');
   setTimeout(()=>document.getElementById('order-name').focus(),300);
 }
