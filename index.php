@@ -497,12 +497,6 @@ function renderCatalog() {
   });
 
   let html = '';
-  if (q) {
-    html += `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:1rem;padding:10px 14px;background:#fff;border:1px solid #e2e8f0;border-radius:10px">
-      <span style="font-weight:600;color:#0f172a">${filtered.length} resultado${filtered.length===1?'':'s'} para «${esc(q)}»</span>
-      <button type="button" class="btn btn-outline btn-sm" onclick="clearSearch()">Limpiar búsqueda</button>
-    </div>`;
-  }
   Object.entries(grouped).forEach(([cat, items]) => {
     html += `<div style="margin-bottom:2rem">
       <div class="section-header">
