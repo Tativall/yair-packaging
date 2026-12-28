@@ -407,6 +407,7 @@ html[data-theme="light"],:root{
 <script>
 let allProducts = [];
 let currentFilter = 'all';
+const activeOfferIds = new Set(<?= json_encode(array_map(fn($o) => (int)$o['producto_id'], $ofertasActivas)) ?>);
 
 async function loadProducts() {
   try {
@@ -517,7 +518,8 @@ function renderCatalog() {
 function renderCard(p) {
   const sizes = p.medidas ? p.medidas.split(',').slice(0,3).map(s=>`<span class="size-tag">${s.trim()}</span>`).join('') : '';
   const badgeMap = {popular:'Popular',new:'Nuevo',oferta:'Oferta'};
-  const badge = p.etiqueta ? `<span class="prod-badge badge-${p.etiqueta}-img">${badgeMap[p.etiqueta]}</span>` : '';
+  const isOffer = activeOfferIds.has(Number(p.id));
+  const badge = isOffer ? '<span class="prod-badge" style="background:#16a34a;color:#fff">EN OFERTA</span>' : (p.etiqueta ? `<span class="prod-badge badge-${p.etiqueta}-img">${badgeMap[p.etiqueta]}</span>` : '');
   const img   = p.foto ? `<img src="${p.foto}" alt="${esc(p.nombre)}" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">` : '';
   const precio = Number(p.precio||0).toLocaleString('es-PY');
   return `<div class="product-card" onclick="openOrderModal(${p.id},'${esc(p.nombre)}')">
