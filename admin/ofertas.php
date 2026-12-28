@@ -147,6 +147,7 @@ renderAdminStart('Ofertas', 'ofertas');
     <input type="hidden" name="imagen_actual" id="of-img-actual" value="">
     <div style="margin-bottom:1rem">
       <label style="display:block;font-weight:600;margin-bottom:4px">Producto *</label>
+      <input type="text" id="of-prod-search" placeholder="Escribí para buscar producto..." oninput="filterOfferProds()" style="width:100%;margin-bottom:6px">
       <select name="producto_id" id="of-prod" style="width:100%" required>
         <option value="">Seleccionar...</option>
         <?php foreach ($prods as $p): ?>
@@ -188,10 +189,20 @@ renderAdminStart('Ofertas', 'ofertas');
   </form>
 </div>
 <script>
+function filterOfferProds() {
+  const q = (document.getElementById('of-prod-search').value || '').toLowerCase();
+  const sel = document.getElementById('of-prod');
+  Array.from(sel.options).forEach((opt, idx) => {
+    if (idx === 0) return;
+    opt.style.display = opt.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
 function openOfferModal(o) {
   o = o || {};
   document.getElementById('offer-title').textContent = o.id ? 'Editar oferta' : 'Nueva oferta';
   document.getElementById('of-id').value = o.id || 0;
+  const s = document.getElementById('of-prod-search');
+  if (s) { s.value = ''; filterOfferProds(); }
   document.getElementById('of-prod').value = o.producto_id || '';
   document.getElementById('of-tipo').value = o.tipo || 'porcentaje';
   document.getElementById('of-valor').value = o.tipo === 'porcentaje' ? (o.porcentaje_descuento || '') : (o.precio_oferta || '');
@@ -200,5 +211,8 @@ function openOfferModal(o) {
   document.getElementById('of-activo').checked = o.activo !== false && o.activo !== 'f';
   document.getElementById('overlay-offer').style.display = 'flex';
 }
+<?php if (!empty($_GET['producto_id'])): ?>
+document.addEventListener('DOMContentLoaded', () => openOfferModal({ producto_id: <?= (int)$_GET['producto_id'] ?> }));
+<?php endif; ?>
 </script>
 <?php renderAdminEnd(); ?>

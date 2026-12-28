@@ -123,7 +123,10 @@ function filterProds() {
       <td><strong>${esc(p.nombre)}</strong></td>
       <td>${esc(p.categoria||'General')}</td>
       <td style="font-weight:700;color:#20AFA3">₲ ${Number(p.precio||0).toLocaleString('es-PY')}</td>
-      <td style="text-align:right"><button class="btn btn-outline btn-sm" onclick="openPhotoModal(${p.id},'${esc(p.nombre)}')"><i class="bi bi-camera"></i> Foto</button></td>
+      <td style="text-align:right;white-space:nowrap">
+        <button class="btn btn-outline btn-sm" onclick="openPhotoModal(${p.id},'${esc(p.nombre)}')"><i class="bi bi-camera"></i> Foto</button>
+        <a href="ofertas.php?producto_id=${p.id}" class="btn btn-outline btn-sm" style="color:#d97706;border-color:#fcd34d"><i class="bi bi-fire"></i> Oferta</a>
+      </td>
     </tr>`).join('');
   mlist.innerHTML = list.map(p => `
     <div class="prod-m-row">
@@ -133,7 +136,10 @@ function filterProds() {
         <div class="prod-m-meta">${esc(p.categoria||'General')}</div>
         <div class="prod-m-price">₲ ${Number(p.precio||0).toLocaleString('es-PY')}</div>
       </div>
-      <button class="btn btn-outline btn-sm" style="min-height:44px" onclick="openPhotoModal(${p.id},'${esc(p.nombre)}')"><i class="bi bi-camera"></i> Foto</button>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-outline btn-sm" style="min-height:44px" onclick="openPhotoModal(${p.id},'${esc(p.nombre)}')"><i class="bi bi-camera"></i> Foto</button>
+        <a href="ofertas.php?producto_id=${p.id}" class="btn btn-outline btn-sm" style="min-height:44px;display:inline-flex;align-items:center;color:#d97706;border-color:#fcd34d"><i class="bi bi-fire"></i></a>
+      </div>
     </div>`).join('');
 }
 function openPhotoModal(id, nombre) {
