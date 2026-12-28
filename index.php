@@ -38,7 +38,7 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
 <title><?= htmlspecialchars($bizName) ?> — Catálogo</title>
 <meta name="description" content="<?= htmlspecialchars($slogan) ?>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=5">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
 <link rel="stylesheet" href="assets/css/chat.css">
 <style>
 /* Extra catalog styles */
@@ -315,8 +315,8 @@ html[data-theme="light"],:root{
   <!-- CONTACT STRIP -->
   <div class="contact-strip">
     <div>
-      <h2>¿Necesitás algo especial?</h2>
-      <p>Fabricamos a medida — <?= htmlspecialchars($horario) ?></p>
+      <h2 style="color:#0f172a !important">¿Necesitás envases para tu negocio?</h2>
+      <p style="color:#475569 !important">Venta por mayor y menor. Escribinos y te pasamos precios y disponibilidad.</p>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:.5rem">
       <button class="btn btn-accent" onclick="openOrderModal(null,'')">📋 Pedir ahora</button>
@@ -324,10 +324,10 @@ html[data-theme="light"],:root{
     </div>
   </div>
 
-  <footer style="margin-top:2.5rem;padding:1.75rem 1rem;border-top:1px solid var(--border);text-align:center;color:#5b6b7f;font-size:.85rem">
-    <div style="font-weight:700;color:var(--text);margin-bottom:.35rem"><?= htmlspecialchars($bizName) ?> — <?= htmlspecialchars($slogan) ?></div>
-    <div>📍 <?= htmlspecialchars($direccion) ?> · 🕐 <?= htmlspecialchars($horario) ?> · 💬 <a href="https://wa.me/<?= htmlspecialchars($whatsapp) ?>" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600">WhatsApp</a></div>
-    <div style="margin-top:.5rem;font-size:.78rem;opacity:.8">© <?= date('Y') ?> <?= htmlspecialchars($bizName) ?>. Todos los derechos reservados.</div>
+  <footer style="margin-top:2.5rem;padding:1.75rem 1.25rem;background:#14243A;border-radius:14px;text-align:center;color:#cbd5e1;font-size:.85rem">
+    <div style="font-weight:700;color:#ffffff;margin-bottom:.35rem"><?= htmlspecialchars($bizName) ?> — <?= htmlspecialchars($slogan) ?></div>
+    <div style="color:#cbd5e1">📍 <?= htmlspecialchars($direccion) ?> · 🕐 <?= htmlspecialchars($horario) ?> · 💬 <a href="https://wa.me/<?= htmlspecialchars($whatsapp) ?>" target="_blank" style="color:#20AFA3;text-decoration:none;font-weight:600">WhatsApp</a></div>
+    <div style="margin-top:.5rem;font-size:.78rem;color:#cbd5e1">© <?= date('Y') ?> <?= htmlspecialchars($bizName) ?>. Todos los derechos reservados.</div>
   </footer>
 </div>
 
