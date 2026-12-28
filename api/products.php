@@ -11,7 +11,7 @@ if ($pdo) {
         if ($action === 'list') {
             require_once __DIR__ . '/../config/r2.php';
             $active = ($_GET['active'] ?? '') === '1';
-            $sql = "SELECT p.id, p.codigo, p.nombre, p.unidad, p.precio_venta AS precio, p.precio_mayorista, COALESCE(p.cant_mayorista, 3) AS cant_mayorista, p.activo, COALESCE(p.foto, '') AS foto, COALESCE(c.nombre, 'General') AS categoria, COALESCE(s.stock, 0) AS stock FROM productos p LEFT JOIN categorias c ON p.categoria_id = c.id LEFT JOIN stock_actual s ON p.id = s.producto_id WHERE p.eliminado_en IS NULL";
+            $sql = "SELECT p.id, p.codigo, p.nombre, p.unidad, p.precio_venta AS precio, p.precio_mayorista, COALESCE(p.cant_mayorista, 3) AS cant_mayorista, p.activo, COALESCE(p.foto, '') AS foto, COALESCE(p.medidas, '') AS medidas, COALESCE(c.nombre, 'General') AS categoria, COALESCE(s.stock, 0) AS stock FROM productos p LEFT JOIN categorias c ON p.categoria_id = c.id LEFT JOIN stock_actual s ON p.id = s.producto_id WHERE p.eliminado_en IS NULL";
             if ($active) $sql .= " AND p.activo = true";
             $sql .= " ORDER BY c.nombre ASC, p.nombre ASC";
             $rows = $pdo->query($sql)->fetchAll();
@@ -26,6 +26,16 @@ if ($pdo) {
             $r = $stmt->fetch();
             if (!$r) { http_response_code(404); echo json_encode(['error' => 'No encontrado']); exit; }
             echo json_encode(['success' => true, 'product' => $r], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+        if ($action === 'save_medidas') {
+            $id = (int)($_POST['id'] ?? 0);
+            $medidas = trim($_POST['medidas'] ?? '');
+            if (!$id) { http_response_code(400); echo json_encode(['error' => 'Falta el ID del producto']); exit; }
+            $pdo->exec("ALTER TABLE productos ADD COLUMN IF NOT EXISTS medidas TEXT");
+            $stmt = $pdo->prepare("UPDATE productos SET medidas = ? WHERE id = ? AND eliminado_en IS NULL");
+            $stmt->execute([$medidas ?: null, $id]);
+            echo json_encode(['success' => true]);
             exit;
         }
         if ($action === 'upload_photo') {

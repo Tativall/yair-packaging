@@ -86,6 +86,10 @@ renderAdminStart('Productos', 'productos');
       </label>
     </div>
     <img id="photo-preview" style="display:none;width:100%;max-height:220px;object-fit:contain;border-radius:10px;background:#f8fafc;margin-bottom:1rem" alt="Vista previa">
+    <div style="margin-bottom:1rem">
+      <label style="display:block;font-weight:600;margin-bottom:4px">Medidas (opcional, visible en catálogo)</label>
+      <input type="text" id="photo-medidas" placeholder="Ej: 40×30×30" style="width:100%">
+    </div>
     <div id="photo-err" style="display:none;color:#dc2626;font-size:.85rem;margin-bottom:.75rem;font-weight:600"></div>
     <div style="display:flex;gap:8px;justify-content:flex-end">
       <button type="button" class="btn btn-outline" onclick="closePhotoModal()">Cancelar</button>
@@ -134,8 +138,10 @@ function filterProds() {
 }
 function openPhotoModal(id, nombre) {
   selectedFile = null;
+  const prod = allProds.find(x => x.id == id) || {};
   document.getElementById('photo-prod-id').value = id;
   document.getElementById('photo-modal-title').textContent = nombre;
+  document.getElementById('photo-medidas').value = prod.medidas || '';
   document.getElementById('photo-preview').style.display = 'none';
   document.getElementById('photo-err').style.display = 'none';
   document.getElementById('overlay-photo').style.display = 'flex';
@@ -174,18 +180,29 @@ function resizeImage(file, maxDim = 1200) {
   });
 }
 async function uploadPhoto() {
-  if (!selectedFile) { alert('Seleccioná o sacá una foto primero.'); return; }
   const err = document.getElementById('photo-err');
   err.style.display = 'none';
+  const id = document.getElementById('photo-prod-id').value;
+  const medidas = document.getElementById('photo-medidas').value.trim();
   try {
-    const compressed = await resizeImage(selectedFile, 1200);
-    const fd = new FormData();
-    fd.append('action', 'upload_photo');
-    fd.append('id', document.getElementById('photo-prod-id').value);
-    fd.append('foto', compressed);
-    const res = await fetch('/api/products.php', { method: 'POST', body: fd });
-    const data = await res.json();
-    if (!data.success) throw new Error(data.error || 'Error al subir foto');
+    const fdMed = new FormData();
+    fdMed.append('action', 'save_medidas');
+    fdMed.append('id', id);
+    fdMed.append('medidas', medidas);
+    const resMed = await fetch('/api/products.php', { method: 'POST', body: fdMed });
+    const dataMed = await resMed.json();
+    if (!dataMed.success) throw new Error(dataMed.error || 'Error al guardar medidas');
+
+    if (selectedFile) {
+      const compressed = await resizeImage(selectedFile, 1200);
+      const fd = new FormData();
+      fd.append('action', 'upload_photo');
+      fd.append('id', id);
+      fd.append('foto', compressed);
+      const res = await fetch('/api/products.php', { method: 'POST', body: fd });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.error || 'Error al subir foto');
+    }
     closePhotoModal(); loadProds();
   } catch (e) {
     err.textContent = e.message; err.style.display = 'block';
