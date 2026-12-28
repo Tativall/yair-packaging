@@ -427,6 +427,29 @@ function filterCat(cat, btn) {
   renderCatalog();
 }
 
+function updateLiveSearch() {
+  const q = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+  const el = document.getElementById('search-live-count');
+  if (!el) return;
+  if (!q) { el.textContent = ''; renderCatalog(); return; }
+  const count = allProducts.filter(p => (p.nombre || '').toLowerCase().includes(q) || (p.codigo || '').toLowerCase().includes(q) || (p.categoria || '').toLowerCase().includes(q)).length;
+  el.textContent = `${count} producto${count === 1 ? '' : 's'} coincide${count === 1 ? '' : 'n'}`;
+  renderCatalog();
+}
+function executeSearch() {
+  const inp = document.getElementById('search-input');
+  if (inp) inp.blur();
+  renderCatalog();
+  const target = document.getElementById('catalog-content');
+  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function clearSearch() {
+  const inp = document.getElementById('search-input');
+  if (inp) inp.value = '';
+  const el = document.getElementById('search-live-count');
+  if (el) el.textContent = '';
+  renderCatalog();
+}
 function renderCatalog() {
   let filtered = allProducts;
   if (currentFilter !== 'all') filtered = allProducts.filter(p => p.categoria === currentFilter);
@@ -437,7 +460,11 @@ function renderCatalog() {
   const container = document.getElementById('catalog-content');
 
   if (!filtered.length) {
-    container.innerHTML = '<div class="empty-state"><div class="big">📭</div><p>No hay productos en esta categoría</p></div>';
+    if (q) {
+      container.innerHTML = `<div class="empty-state"><div class="big">🔍</div><p>No encontramos «${esc(q)}».</p><a href="https://wa.me/<?= htmlspecialchars($whatsapp) ?>?text=${encodeURIComponent('Hola! Estoy buscando: ' + q)}" target="_blank" class="btn btn-whatsapp" style="margin-top:10px">Consultanos por WhatsApp</a> <button class="btn btn-outline" style="margin-top:10px" onclick="clearSearch()">Limpiar búsqueda</button></div>`;
+    } else {
+      container.innerHTML = '<div class="empty-state"><div class="big">📭</div><p>No hay productos en esta categoría</p></div>';
+    }
     return;
   }
 
@@ -449,6 +476,12 @@ function renderCatalog() {
   });
 
   let html = '';
+  if (q) {
+    html += `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:1rem;padding:10px 14px;background:#fff;border:1px solid #e2e8f0;border-radius:10px">
+      <span style="font-weight:600;color:#0f172a">${filtered.length} resultado${filtered.length===1?'':'s'} para «${esc(q)}»</span>
+      <button type="button" class="btn btn-outline btn-sm" onclick="clearSearch()">Limpiar búsqueda</button>
+    </div>`;
+  }
   Object.entries(grouped).forEach(([cat, items]) => {
     html += `<div style="margin-bottom:2rem">
       <div class="section-header">
