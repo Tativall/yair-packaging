@@ -38,7 +38,7 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
 <title><?= htmlspecialchars($bizName) ?> — Catálogo</title>
 <meta name="description" content="<?= htmlspecialchars($slogan) ?>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=6">
+<link rel="stylesheet" href="assets/css/style.css?v=7">
 <link rel="stylesheet" href="assets/css/chat.css">
 <style>
 /* Extra catalog styles */
@@ -85,6 +85,9 @@ html[data-theme="light"],:root{
 .side-info-row{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:.65rem .85rem}
 .side-contact-btn.side-wa{background:rgba(32,175,163,.12) !important;border:1px solid rgba(32,175,163,.35) !important;border-radius:12px !important;padding:.75rem .9rem !important;box-shadow:none !important}
 .side-share-btn{background:#0876A8 !important;color:#ffffff !important;border:none !important;border-radius:10px !important;padding:.7rem 1rem !important;font-weight:600 !important;box-shadow:none !important}
+.side-share-url{display:flex !important;gap:6px !important;width:100% !important;margin-top:.6rem !important}
+.side-share-url input{min-width:0 !important;flex:1 !important}
+.side-share-url button{flex-shrink:0 !important;white-space:nowrap !important}
 @media (min-width: 769px) { #theme-btn { display: none !important; } }
 [data-theme="light"] .filter-chips{background:#ffffff !important;border-bottom:1px solid #e2e8f0 !important}
 .hero-inner-flex{display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
@@ -361,19 +364,14 @@ html[data-theme="light"],:root{
       <label>Producto de interés</label>
       <input type="text" id="order-product-name" placeholder="¿Qué producto buscás?" />
     </div>
-    <div class="form-row">
       <div class="form-group">
         <label>Cantidad aprox.</label>
         <input type="text" id="order-qty" placeholder="Ej: 500/mes" />
       </div>
-      <div class="form-group">
-        <label>Medida/Tamaño</label>
-        <input type="text" id="order-size" placeholder="Ej: 40×30×30" />
-      </div>
     </div>
     <div class="form-group">
       <label>Comentarios</label>
-      <textarea id="order-notes" placeholder="Impresión, color, urgencia..."></textarea>
+      <textarea id="order-notes" placeholder="Ej: Dirección de entrega, horario, consulta..."></textarea>
     </div>
     <div class="modal-footer">
       <button class="btn btn-whatsapp btn-block" style="flex:1" onclick="submitOrder('whatsapp')">💬 WhatsApp</button>
@@ -491,7 +489,7 @@ function renderCard(p) {
 function openOrderModal(id, name) {
   document.getElementById('order-product-id').value   = id||'';
   document.getElementById('order-product-name').value = name||'';
-  ['order-name','order-phone','order-email','order-company','order-qty','order-size'].forEach(i=>document.getElementById(i).value='');
+  ['order-name','order-phone','order-email','order-company','order-qty'].forEach(i=>document.getElementById(i).value='');
   document.getElementById('order-notes').value='';
   document.getElementById('overlay-order').classList.add('open');
   setTimeout(()=>document.getElementById('order-name').focus(),300);
