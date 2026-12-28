@@ -16,7 +16,8 @@ if ($pdo) {
     } catch (Throwable $e) {}
     try {
         $totalProds = (int)$pdo->query("SELECT COUNT(*) FROM productos WHERE activo = true AND eliminado_en IS NULL")->fetchColumn();
-        $stmtOf = $pdo->prepare("SELECT o.*, p.nombre AS producto_nombre, p.precio_venta, p.unidad, COALESCE(s.stock, 0) AS stock FROM ofertas o JOIN productos p ON p.id = o.producto_id LEFT JOIN stock_actual s ON p.id = s.producto_id WHERE o.activo = true AND o.eliminado_en IS NULL AND p.activo = true AND p.eliminado_en IS NULL ORDER BY o.id DESC");
+        require_once __DIR__ . '/config/r2.php';
+        $stmtOf = $pdo->prepare("SELECT o.*, p.nombre AS producto_nombre, p.precio_venta, p.unidad, COALESCE(NULLIF(o.imagen_url,''), p.foto, '') AS foto_final, COALESCE(s.stock, 0) AS stock FROM ofertas o JOIN productos p ON p.id = o.producto_id LEFT JOIN stock_actual s ON p.id = s.producto_id WHERE o.activo = true AND o.eliminado_en IS NULL AND p.activo = true AND p.eliminado_en IS NULL ORDER BY o.id DESC");
         $stmtOf->execute();
         $ofertasActivas = $stmtOf->fetchAll();
     } catch (Throwable $e) {}
@@ -286,7 +287,7 @@ html[data-theme="light"],:root{
     </div>
     <div class="product-grid">
       <?php foreach ($ofertasActivas as $of):
-        $imgOf = $of['imagen_url'] ?: '';
+        $imgOf = !empty($of['foto_final']) ? r2Url($of['foto_final']) : '';
         $dispOf = (float)$of['stock'] > 0;
         $minOf = max(1, (int)($of['cantidad_minima'] ?? 1));
         $precioBase = (float)$of['precio_venta'];
