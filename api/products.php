@@ -10,6 +10,7 @@ if ($pdo) {
     try {
         if ($action === 'list') {
             require_once __DIR__ . '/../config/r2.php';
+            try { $pdo->exec("ALTER TABLE productos ADD COLUMN IF NOT EXISTS medidas TEXT"); } catch (Throwable $e) {}
             $active = ($_GET['active'] ?? '') === '1';
             $sql = "SELECT p.id, p.codigo, p.nombre, p.unidad, p.precio_venta AS precio, p.precio_mayorista, COALESCE(p.cant_mayorista, 3) AS cant_mayorista, p.activo, COALESCE(p.foto, '') AS foto, COALESCE(p.medidas, '') AS medidas, COALESCE(c.nombre, 'General') AS categoria, COALESCE(s.stock, 0) AS stock FROM productos p LEFT JOIN categorias c ON p.categoria_id = c.id LEFT JOIN stock_actual s ON p.id = s.producto_id WHERE p.eliminado_en IS NULL";
             if ($active) $sql .= " AND p.activo = true";
