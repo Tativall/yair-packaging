@@ -16,9 +16,8 @@ if ($pdo) {
     } catch (Throwable $e) {}
     try {
         $totalProds = (int)$pdo->query("SELECT COUNT(*) FROM productos WHERE activo = true AND eliminado_en IS NULL")->fetchColumn();
-        $tzNow = (new DateTime('now', new DateTimeZone('America/Asuncion')))->format('Y-m-d H:i:s');
-        $stmtOf = $pdo->prepare("SELECT o.*, p.nombre AS producto_nombre, p.precio_venta, p.unidad, COALESCE(s.stock, 0) AS stock FROM ofertas o JOIN productos p ON p.id = o.producto_id LEFT JOIN stock_actual s ON p.id = s.producto_id WHERE o.activo = true AND o.eliminado_en IS NULL AND p.activo = true AND p.eliminado_en IS NULL AND (o.fecha_inicio IS NULL OR o.fecha_inicio <= ?) AND (o.fecha_fin IS NULL OR o.fecha_fin >= ?) ORDER BY o.id DESC");
-        $stmtOf->execute([$tzNow, $tzNow]);
+        $stmtOf = $pdo->prepare("SELECT o.*, p.nombre AS producto_nombre, p.precio_venta, p.unidad, COALESCE(s.stock, 0) AS stock FROM ofertas o JOIN productos p ON p.id = o.producto_id LEFT JOIN stock_actual s ON p.id = s.producto_id WHERE o.activo = true AND o.eliminado_en IS NULL AND p.activo = true AND p.eliminado_en IS NULL ORDER BY o.id DESC");
+        $stmtOf->execute();
         $ofertasActivas = $stmtOf->fetchAll();
     } catch (Throwable $e) {}
 }
@@ -289,7 +288,20 @@ html[data-theme="light"],:root{
       <?php foreach ($ofertasActivas as $of):
         $imgOf = $of['imagen_url'] ?: '';
         $dispOf = (float)$of['stock'] > 0;
-        $badgeOf = $of['tipo'] === '2x1' ? '2x1' : ($of['tipo'] === 'precio_rebajado' ? 'OFERTA' : ($of['texto_badge'] ?: 'PROMO'));
+        $minOf = max(1, (int)($of['cantidad_minima'] ?? 1));
+        $precioBase = (float)$of['precio_venta'];
+        $precioFinal = $precioBase;
+        if ($of['tipo'] === 'porcentaje' && $of['porcentaje_descuento'] !== null) {
+            $precioFinal = round($precioBase * (1 - ((float)$of['porcentaje_descuento'] / 100)));
+            $badgeOf = (float)$of['porcentaje_descuento'] . '% OFF';
+        } elseif ($of['tipo'] === 'precio_fijo' && $of['precio_oferta'] !== null) {
+            $precioFinal = (float)$of['precio_oferta'];
+            $badgeOf = 'OFERTA';
+        } elseif ($of['tipo'] === '2x1') {
+            $badgeOf = '2x1';
+        } else {
+            $badgeOf = 'PROMO';
+        }
       ?>
       <div class="product-card" onclick="openOrderModal(<?= (int)$of['producto_id'] ?>,'<?= htmlspecialchars(addslashes($of['producto_nombre'])) ?>')">
         <div class="product-img" style="background:#fff7ed">
@@ -303,13 +315,16 @@ html[data-theme="light"],:root{
           <div style="font-size:.75rem;font-weight:600;margin-top:4px;color:<?= $dispOf?'#16a34a':'#dc2626' ?>">
             <i class="bi <?= $dispOf?'bi-check-circle-fill':'bi-x-circle-fill' ?>"></i> <?= $dispOf?'Disponible':'Agotado' ?>
           </div>
+          <?php if ($minOf > 1): ?>
+            <div style="font-size:.72rem;color:#0876A8;font-weight:600;margin-top:2px">Desde <?= $minOf ?> <?= htmlspecialchars($of['unidad'] ?: 'un.') ?></div>
+          <?php endif; ?>
           <div class="product-foot">
             <div>
-              <?php if ($of['tipo'] === 'precio_rebajado' && $of['precio_oferta'] !== null): ?>
-                <div style="font-size:.72rem;text-decoration:line-through;color:#64748b">₲ <?= number_format((float)$of['precio_venta'],0,',','.') ?></div>
-                <div class="price">₲ <?= number_format((float)$of['precio_oferta'],0,',','.') ?> <small>/<?= htmlspecialchars($of['unidad'] ?: 'unidad') ?></small></div>
+              <?php if ($precioFinal < $precioBase): ?>
+                <div style="font-size:.72rem;text-decoration:line-through;color:#64748b">₲ <?= number_format($precioBase,0,',','.') ?></div>
+                <div class="price">₲ <?= number_format($precioFinal,0,',','.') ?> <small>/<?= htmlspecialchars($of['unidad'] ?: 'unidad') ?></small></div>
               <?php else: ?>
-                <div class="price">₲ <?= number_format((float)$of['precio_venta'],0,',','.') ?> <small>/<?= htmlspecialchars($of['unidad'] ?: 'unidad') ?></small></div>
+                <div class="price">₲ <?= number_format($precioBase,0,',','.') ?> <small>/<?= htmlspecialchars($of['unidad'] ?: 'unidad') ?></small></div>
               <?php endif; ?>
             </div>
             <button class="btn btn-accent btn-sm" onclick="event.stopPropagation();openOrderModal(<?= (int)$of['producto_id'] ?>,'<?= htmlspecialchars(addslashes($of['producto_nombre'])) ?>')"><?= $dispOf?'Pedir':'Consultar' ?></button>
