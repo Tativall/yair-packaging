@@ -148,19 +148,44 @@ function previewPhoto(input) {
   img.src = URL.createObjectURL(selectedFile);
   img.style.display = 'block';
 }
+function resizeImage(file, maxDim = 1200) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      let w = img.width, h = img.height;
+      if (w > maxDim || h > maxDim) {
+        if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+        else { w = Math.round(w * maxDim / h); h = maxDim; }
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      canvas.toBlob(blob => {
+        if (!blob) return reject(new Error('No se pudo comprimir la imagen'));
+        resolve(new File([blob], 'foto.jpg', { type: 'image/jpeg' }));
+      }, 'image/jpeg', 0.82);
+    };
+    img.onerror = () => reject(new Error('Imagen no válida'));
+    img.src = url;
+  });
+}
 async function uploadPhoto() {
   if (!selectedFile) { alert('Seleccioná o sacá una foto primero.'); return; }
-  const fd = new FormData();
-  fd.append('action', 'upload_photo');
-  fd.append('id', document.getElementById('photo-prod-id').value);
-  fd.append('foto', selectedFile);
+  const err = document.getElementById('photo-err');
+  err.style.display = 'none';
   try {
+    const compressed = await resizeImage(selectedFile, 1200);
+    const fd = new FormData();
+    fd.append('action', 'upload_photo');
+    fd.append('id', document.getElementById('photo-prod-id').value);
+    fd.append('foto', compressed);
     const res = await fetch('/api/products.php', { method: 'POST', body: fd });
     const data = await res.json();
     if (!data.success) throw new Error(data.error || 'Error al subir foto');
     closePhotoModal(); loadProds();
   } catch (e) {
-    const err = document.getElementById('photo-err');
     err.textContent = e.message; err.style.display = 'block';
   }
 }

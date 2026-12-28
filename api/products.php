@@ -31,8 +31,17 @@ if ($pdo) {
         if ($action === 'upload_photo') {
             require_once __DIR__ . '/../config/r2.php';
             $id = (int)($_POST['id'] ?? 0);
-            if (!$id || empty($_FILES['foto']['tmp_name'])) {
-                http_response_code(400); echo json_encode(['error' => 'ID y foto obligatorios']); exit;
+            $fErr = $_FILES['foto']['error'] ?? UPLOAD_ERR_NO_FILE;
+            if (!$id) {
+                http_response_code(400); echo json_encode(['error' => 'Falta el ID del producto']); exit;
+            }
+            if ($fErr !== UPLOAD_ERR_OK || empty($_FILES['foto']['tmp_name'])) {
+                $errMsg = match ($fErr) {
+                    UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE => 'La foto supera el tamaño máximo permitido por el servidor',
+                    UPLOAD_ERR_NO_FILE => 'No se recibió ninguna foto',
+                    default => 'Error al recibir la foto (código ' . $fErr . ')',
+                };
+                http_response_code(400); echo json_encode(['error' => $errMsg]); exit;
             }
             $stmtOld = $pdo->prepare("SELECT foto FROM productos WHERE id = ? AND eliminado_en IS NULL LIMIT 1");
             $stmtOld->execute([$id]);
