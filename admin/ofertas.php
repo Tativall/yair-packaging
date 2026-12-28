@@ -211,7 +211,7 @@ function openOfferModal(o) {
   document.getElementById('of-activo').checked = o.activo !== false && o.activo !== 'f';
   document.getElementById('overlay-offer').style.display = 'flex';
 }
-<?php if (!empty($_GET['producto_id'])): ?>
+<?php if (!empty($_GET['producto_id']) && $_SERVER['REQUEST_METHOD'] !== 'POST'): ?>
 document.addEventListener('DOMContentLoaded', () => openOfferModal({ producto_id: <?= (int)$_GET['producto_id'] ?> }));
 <?php endif; ?>
 </script>
