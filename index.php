@@ -306,75 +306,15 @@ html[data-theme="light"],:root{
           <span style="font-size:1rem;text-decoration:line-through;color:#bae6fd">₲ <?= number_format($destBase,0,',','.') ?></span>
         <?php endif; ?>
       </div>
-      <a href="#ofertas-activas" style="display:inline-block;background:#fff;color:#0876A8;padding:8px 16px;border-radius:20px;font-weight:700;font-size:.85rem;text-decoration:none">Ver todas las ofertas →</a>
+      <a href="ofertas.php" style="display:inline-block;background:#fff;color:#0876A8;padding:8px 16px;border-radius:20px;font-weight:700;font-size:.85rem;text-decoration:none">Ver todas las ofertas →</a>
     </div>
     <?php if ($destImg): ?>
-      <div style="flex-shrink:0;background:#fff;padding:8px;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.15)">
-        <img src="<?= htmlspecialchars($destImg) ?>" alt="<?= htmlspecialchars($dest['producto_nombre']) ?>" style="width:150px;height:150px;object-fit:cover;border-radius:10px;display:block">
+      <div style="flex-shrink:0;text-align:center">
+        <img src="<?= htmlspecialchars($destImg) ?>" alt="<?= htmlspecialchars($dest['producto_nombre']) ?>" style="width:240px;max-width:100%;height:210px;object-fit:contain;display:block;filter:drop-shadow(0 12px 24px rgba(0,0,0,.22))">
       </div>
     <?php endif; ?>
   </div>
-
-  <!-- 2. LISTADO DE OFERTAS ACTIVAS -->
-  <div id="ofertas-activas" class="section-block" style="margin-bottom:2rem">
-    <div class="section-header">
-      <div class="section-icon" style="background:#fef3c7;color:#d97706"><i class="bi bi-fire"></i></div>
-      <div>
-        <div class="section-title">Ofertas activas</div>
-        <div class="section-sub"><?= count($ofertasActivas) ?> promoción<?= count($ofertasActivas)>1?'es':'' ?> disponible<?= count($ofertasActivas)>1?'s':'' ?></div>
-      </div>
-    </div>
-    <div class="product-grid">
-      <?php foreach ($ofertasActivas as $of):
-        $imgOf = !empty($of['foto_final']) ? r2Url($of['foto_final']) : '';
-        $dispOf = (float)$of['stock'] > 0;
-        $minOf = max(1, (int)($of['cantidad_minima'] ?? 1));
-        $precioBase = (float)$of['precio_venta'];
-        $precioFinal = $precioBase;
-        if ($of['tipo'] === 'porcentaje' && $of['porcentaje_descuento'] !== null) {
-            $precioFinal = round($precioBase * (1 - ((float)$of['porcentaje_descuento'] / 100)));
-            $badgeOf = (float)$of['porcentaje_descuento'] . '% OFF';
-        } elseif ($of['tipo'] === 'precio_fijo' && $of['precio_oferta'] !== null) {
-            $precioFinal = (float)$of['precio_oferta'];
-            $badgeOf = 'OFERTA';
-        } elseif ($of['tipo'] === '2x1') {
-            $badgeOf = '2x1';
-        } else {
-            $badgeOf = 'PROMO';
-        }
-      ?>
-      <div class="product-card" onclick="openOrderModal(<?= (int)$of['producto_id'] ?>,'<?= htmlspecialchars(addslashes($of['producto_nombre'])) ?>')">
-        <div class="product-img" style="background:#fff7ed">
-          <?php if ($imgOf): ?><img src="<?= htmlspecialchars($imgOf) ?>" alt="<?= htmlspecialchars($of['producto_nombre']) ?>" loading="lazy" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0"><?php endif; ?>
-          <span class="emoji-fallback" style="<?= $imgOf?'opacity:0':'' ?>">🔥</span>
-          <span class="prod-badge" style="background:#16a34a;color:#fff"><?= htmlspecialchars($badgeOf) ?></span>
-        </div>
-        <div class="product-body">
-          <div class="product-cat" style="color:#d97706">OFERTA</div>
-          <div class="product-name"><?= htmlspecialchars($of['producto_nombre']) ?></div>
-          <div style="font-size:.75rem;font-weight:600;margin-top:4px;color:<?= $dispOf?'#16a34a':'#dc2626' ?>">
-            <i class="bi <?= $dispOf?'bi-check-circle-fill':'bi-x-circle-fill' ?>"></i> <?= $dispOf?'Disponible':'Agotado' ?>
-          </div>
-          <div style="font-size:.72rem;color:#0876A8;font-weight:600;margin-top:2px">
-            <?= $minOf > 1 ? "Desde {$minOf} " . htmlspecialchars($of['unidad'] ?: 'un.') : 'Desde la 1ra unidad' ?>
-          </div>
-          <div class="product-foot">
-            <div>
-              <?php if ($precioFinal < $precioBase): ?>
-                <div style="font-size:.72rem;text-decoration:line-through;color:#64748b">₲ <?= number_format($precioBase,0,',','.') ?></div>
-                <div class="price">₲ <?= number_format($precioFinal,0,',','.') ?> <small>/<?= htmlspecialchars($of['unidad'] ?: 'unidad') ?></small></div>
-              <?php else: ?>
-                <div class="price">₲ <?= number_format($precioBase,0,',','.') ?> <small>/<?= htmlspecialchars($of['unidad'] ?: 'unidad') ?></small></div>
-              <?php endif; ?>
-            </div>
-            <button class="btn btn-accent btn-sm" onclick="event.stopPropagation();openOrderModal(<?= (int)$of['producto_id'] ?>,'<?= htmlspecialchars(addslashes($of['producto_nombre'])) ?>')"><?= $dispOf?'Pedir':'Consultar' ?></button>
-          </div>
-        </div>
-      </div>
-      <?php endforeach; ?>
-    </div>
-  </div>
-  <a href="#ofertas-destacadas" style="position:fixed;bottom:86px;right:20px;z-index:45;background:#0876A8;color:#fff;padding:8px 14px;border-radius:24px;font-size:.82rem;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(8,118,168,.35)">🔥 Ofertas →</a>
+  <a href="ofertas.php" style="position:fixed;bottom:86px;right:20px;z-index:45;background:#0876A8;color:#fff;padding:8px 14px;border-radius:24px;font-size:.82rem;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(8,118,168,.35)">🔥 Ofertas →</a>
   <?php endif; ?>
   <div id="catalog-content" style="scroll-margin-top:125px">
     <div class="empty-state"><div class="big">⏳</div><p>Cargando productos...</p></div>
