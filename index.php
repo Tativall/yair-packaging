@@ -38,7 +38,7 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
 <title><?= htmlspecialchars($bizName) ?> — Catálogo</title>
 <meta name="description" content="<?= htmlspecialchars($slogan) ?>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=9">
+<link rel="stylesheet" href="assets/css/style.css?v=10">
 <link rel="stylesheet" href="assets/css/chat.css">
 <style>
 /* Extra catalog styles */
@@ -100,7 +100,7 @@ html[data-theme="light"],:root{
   .hero-search #search-input{font-size:0.9rem !important;padding:10px 12px 10px 38px !important}
   .hero-actions{justify-content:center !important;margin-top:12px !important}
   .hero-mascot{order:2 !important}
-  .hero-mascot img{max-width:160px !important;margin:0 auto !important}
+  .hero-mascot img{max-width:95px !important;margin:0 auto !important}
   .hero-stats{justify-content:center !important;gap:24px !important;margin-top:1rem !important}
   #filter-chips{flex-wrap:nowrap !important;overflow-x:auto !important;justify-content:flex-start !important;scrollbar-width:none !important;-webkit-overflow-scrolling:touch !important;position:sticky !important;top:56px !important;z-index:30 !important;height:56px !important;align-items:center !important}
   #filter-chips::-webkit-scrollbar{display:none !important}
@@ -115,7 +115,8 @@ html[data-theme="light"],:root{
   #overlay-order .modal .form-group{margin-bottom:16px !important}
   #overlay-order .modal .modal-footer{position:sticky !important;bottom:0 !important;background:var(--bg-card, #ffffff) !important;padding-top:12px !important;padding-bottom:4px !important;margin-top:8px !important;z-index:5 !important}
   .product-card .product-cat{display:none !important}
-  .product-card .product-img{height:140px !important}
+  .product-card .product-img{height:150px !important}
+  .product-grid{display:grid !important;grid-template-columns:repeat(2,1fr) !important;gap:10px !important}
   .product-card .product-img img{object-fit:cover !important}
   .product-card .product-name{display:-webkit-box !important;-webkit-line-clamp:2 !important;-webkit-box-orient:vertical !important;overflow:hidden !important;min-height:2.6em !important}
   .product-card .product-foot{gap:8px !important;align-items:center !important}
@@ -132,6 +133,11 @@ html[data-theme="light"],:root{
   .side-menu .side-section-title, .side-menu .side-info-val, .side-menu .side-logo-name { color: #ffffff !important; }
   .catalog-bg { padding-left: 270px; }
   .topbar { left: 270px !important; right: 0 !important; width: auto !important; max-width: none !important; }
+  .hero{padding:1.5rem 2rem !important}
+  .hero-mascot img{width:135px !important}
+  .catalog-wrap{max-width:100% !important;padding:1.5rem 2rem !important}
+  .product-grid{display:grid !important;grid-template-columns:repeat(auto-fill,minmax(210px,1fr)) !important;gap:16px !important}
+  .product-card .product-img{height:185px !important}
 }
 .empty-state{text-align:center;padding:4rem 1rem;color:#5b6b7f}
 .empty-state .big{font-size:3.5rem;margin-bottom:.75rem}
