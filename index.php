@@ -38,7 +38,7 @@ $horario   = $settings['horario']        ?? 'Lun-Vie 8:00-18:00 // Sab 08:00-13:
 <title><?= htmlspecialchars($bizName) ?> — Catálogo</title>
 <meta name="description" content="<?= htmlspecialchars($slogan) ?>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=8">
+<link rel="stylesheet" href="assets/css/style.css?v=9">
 <link rel="stylesheet" href="assets/css/chat.css">
 <style>
 /* Extra catalog styles */
@@ -148,7 +148,7 @@ html[data-theme="light"],:root{
   </button>
   <div class="topbar-logo"><?= htmlspecialchars($bizName) ?></div>
   <div class="topbar-actions">
-    <a href="https://wa.me/<?= htmlspecialchars($whatsapp) ?>" target="_blank" class="btn btn-whatsapp btn-sm">💬</a>
+    <a href="https://wa.me/<?= htmlspecialchars($whatsapp) ?>" target="_blank" class="btn btn-whatsapp btn-sm" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.125 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.328-5.141-4.531-.141-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.266-.297.594-.375.797-.375.203 0 .391.016.563.016.188 0 .438-.078.672.5.25.609.859 2.094.938 2.25.078.156.125.328.016.531-.109.203-.156.328-.313.516-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.313.828 1.375 1.781 2.219 1.219 1.094 2.25 1.438 2.563 1.594.313.156.5.125.688-.078.188-.219.797-.922 1.016-1.234.203-.313.422-.266.703-.156.297.109 1.844.875 2.156 1.031.313.156.516.234.594.359.078.125.078.734-.172 1.438z"/></svg></a>
     <button class="btn btn-ghost btn-sm" onclick="shareCatalog()">📤</button>
   </div>
 </div>
@@ -237,12 +237,14 @@ html[data-theme="light"],:root{
     <div class="hero-badge">✨ Catálogo Oficial</div>
     <h1><span><?= htmlspecialchars($bizName) ?></span><br>Productos &amp; Embalajes</h1>
     <p><?= htmlspecialchars($slogan) ?></p>
-    <div class="hero-search">
-      <input type="text" id="search-input" placeholder="Buscar producto (ej: bandeja, bolsa, film...)" oninput="renderCatalog()">
+    <div class="hero-search" style="display:flex;gap:8px;align-items:center">
+      <input type="text" id="search-input" placeholder="Buscar producto (ej: bandeja, bolsa, film...)" oninput="updateLiveSearch()" onkeydown="if(event.key==='Enter') executeSearch()">
+      <button type="button" class="btn btn-accent" style="background:#0876A8;color:#fff;padding:10px 16px;border-radius:10px;white-space:nowrap" onclick="executeSearch()">Buscar</button>
     </div>
+    <div id="search-live-count" style="min-height:20px;font-size:.82rem;color:#475569;margin-top:6px;font-weight:600"></div>
     <div class="hero-actions">
       <button class="btn btn-accent btn-lg" onclick="openOrderModal(null,'')">📋 Hacer pedido</button>
-      <a href="https://wa.me/<?= htmlspecialchars($whatsapp) ?>?text=Hola!%20Vi%20su%20cat%C3%A1logo%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" class="btn btn-whatsapp btn-lg">💬 WhatsApp</a>
+      <a href="https://wa.me/<?= htmlspecialchars($whatsapp) ?>?text=Hola!%20Vi%20su%20cat%C3%A1logo%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" class="btn btn-whatsapp btn-lg"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.125 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.328-5.141-4.531-.141-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.266-.297.594-.375.797-.375.203 0 .391.016.563.016.188 0 .438-.078.672.5.25.609.859 2.094.938 2.25.078.156.125.328.016.531-.109.203-.156.328-.313.516-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.313.828 1.375 1.781 2.219 1.219 1.094 2.25 1.438 2.563 1.594.313.156.5.125.688-.078.188-.219.797-.922 1.016-1.234.203-.313.422-.266.703-.156.297.109 1.844.875 2.156 1.031.313.156.516.234.594.359.078.125.078.734-.172 1.438z"/></svg> WhatsApp</a>
     </div>
     </div>
     <div class="hero-mascot" style="flex-shrink:0;text-align:center">
@@ -312,7 +314,7 @@ html[data-theme="light"],:root{
     </div>
   </div>
   <?php endif; ?>
-  <div id="catalog-content">
+  <div id="catalog-content" style="scroll-margin-top:125px">
     <div class="empty-state"><div class="big">⏳</div><p>Cargando productos...</p></div>
   </div>
 
@@ -582,7 +584,7 @@ function copyUrl() {
 
 <!-- CHAT WIDGET -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="assets/js/chat-widget.js?v=8"></script>
+<script src="assets/js/chat-widget.js?v=9"></script>
 
 </body>
 </html>
