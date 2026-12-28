@@ -14,8 +14,10 @@ if ($pdo) {
         $pdo->exec("CREATE TABLE IF NOT EXISTS ofertas (
             id SERIAL PRIMARY KEY,
             producto_id INTEGER NOT NULL REFERENCES productos(id),
-            tipo VARCHAR(30) NOT NULL DEFAULT 'precio_rebajado',
+            tipo VARCHAR(30) NOT NULL DEFAULT 'precio_fijo',
             precio_oferta NUMERIC(12,2),
+            porcentaje_descuento NUMERIC(5,2),
+            cantidad_minima INTEGER NOT NULL DEFAULT 1,
             texto_badge VARCHAR(100),
             imagen_url TEXT,
             fecha_inicio TIMESTAMP,
@@ -24,6 +26,8 @@ if ($pdo) {
             creado_en TIMESTAMP NOT NULL DEFAULT NOW(),
             eliminado_en TIMESTAMP
         )");
+        $pdo->exec("ALTER TABLE ofertas ADD COLUMN IF NOT EXISTS porcentaje_descuento NUMERIC(5,2)");
+        $pdo->exec("ALTER TABLE ofertas ADD COLUMN IF NOT EXISTS cantidad_minima INTEGER NOT NULL DEFAULT 1");
     } catch (Throwable $e) {}
 }
 
@@ -33,29 +37,30 @@ if ($pdo && $_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         if ($act === 'save') {
             $prodId = (int)($_POST['producto_id'] ?? 0);
-            $tipo   = $_POST['tipo'] ?? 'precio_rebajado';
-            $precio = $_POST['precio_oferta'] !== '' ? (float)$_POST['precio_oferta'] : null;
-            $badge  = trim($_POST['texto_badge'] ?? '');
-            $inicio = $_POST['fecha_inicio'] !== '' ? $_POST['fecha_inicio'] : null;
-            $fin    = $_POST['fecha_fin'] !== '' ? $_POST['fecha_fin'] : null;
+            $tipo   = $_POST['tipo'] ?? 'precio_fijo';
+            $valor  = $_POST['valor'] !== '' ? (float)$_POST['valor'] : null;
+            $minQty = max(1, (int)($_POST['cantidad_minima'] ?? 1));
             $activo = isset($_POST['activo']);
             $imgUrl = trim($_POST['imagen_actual'] ?? '');
 
+            $precioOferta = ($tipo === 'precio_fijo') ? $valor : null;
+            $porcentaje   = ($tipo === 'porcentaje')  ? $valor : null;
+
             if (!empty($_FILES['imagen']['tmp_name']) && $_FILES['imagen']['error'] === 0) {
-                $uploaded = uploadToR2($_FILES['imagen']['tmp_name'], $_FILES['imagen']['type'] ?: 'image/jpeg', 'ofertas');
-                if ($uploaded) $imgUrl = $uploaded;
-                else $err = 'No se pudo subir la imagen a R2 (verificá las variables R2_* en Render).';
+                $up = uploadToR2($_FILES['imagen']['tmp_name'], $_FILES['imagen']['type'] ?: 'image/jpeg', 'ofertas');
+                if (!empty($up['ok'])) $imgUrl = $up['key'];
+                else $err = $up['error'] ?? 'No se pudo subir la imagen a R2.';
             }
 
             if (!$prodId) {
                 $err = 'Seleccioná un producto.';
             } elseif ($id > 0) {
-                $stmt = $pdo->prepare("UPDATE ofertas SET producto_id=?, tipo=?, precio_oferta=?, texto_badge=?, imagen_url=?, fecha_inicio=?, fecha_fin=?, activo=? WHERE id=? AND eliminado_en IS NULL");
-                $stmt->execute([$prodId, $tipo, $precio, $badge, $imgUrl ?: null, $inicio, $fin, $activo, $id]);
+                $stmt = $pdo->prepare("UPDATE ofertas SET producto_id=?, tipo=?, precio_oferta=?, porcentaje_descuento=?, cantidad_minima=?, imagen_url=?, activo=? WHERE id=? AND eliminado_en IS NULL");
+                $stmt->execute([$prodId, $tipo, $precioOferta, $porcentaje, $minQty, $imgUrl ?: null, $activo, $id]);
                 $msg = 'Oferta actualizada.';
             } else {
-                $stmt = $pdo->prepare("INSERT INTO ofertas (producto_id, tipo, precio_oferta, texto_badge, imagen_url, fecha_inicio, fecha_fin, activo) VALUES (?,?,?,?,?,?,?,?)");
-                $stmt->execute([$prodId, $tipo, $precio, $badge, $imgUrl ?: null, $inicio, $fin, $activo]);
+                $stmt = $pdo->prepare("INSERT INTO ofertas (producto_id, tipo, precio_oferta, porcentaje_descuento, cantidad_minima, imagen_url, activo) VALUES (?,?,?,?,?,?,?)");
+                $stmt->execute([$prodId, $tipo, $precioOferta, $porcentaje, $minQty, $imgUrl ?: null, $activo]);
                 $msg = 'Oferta creada.';
             }
         } elseif ($act === 'toggle' && $id > 0) {
@@ -88,8 +93,8 @@ renderAdminStart('Ofertas', 'ofertas');
       <tr>
         <th>Producto</th>
         <th>Tipo</th>
-        <th>Detalle</th>
-        <th>Vigencia</th>
+        <th>Valor</th>
+        <th>Mínimo</th>
         <th>Estado</th>
         <th style="text-align:right">Acciones</th>
       </tr>
@@ -102,23 +107,21 @@ renderAdminStart('Ofertas', 'ofertas');
           <td><strong><?= htmlspecialchars($o['producto_nombre']) ?></strong></td>
           <td><?= htmlspecialchars($o['tipo']) ?></td>
           <td>
-            <?php if ($o['tipo'] === 'precio_rebajado'): ?>
-              ₲ <?= number_format((float)$o['precio_oferta'], 0, ',', '.') ?>
+            <?php if ($o['tipo'] === 'porcentaje'): ?>
+              <?= (float)$o['porcentaje_descuento'] ?>% OFF
             <?php elseif ($o['tipo'] === '2x1'): ?>
               2x1
             <?php else: ?>
-              <?= htmlspecialchars($o['texto_badge'] ?? '') ?>
+              ₲ <?= number_format((float)$o['precio_oferta'], 0, ',', '.') ?>
             <?php endif; ?>
           </td>
-          <td style="font-size:.82rem;color:#475569">
-            <?= $o['fecha_inicio'] ? date('d/m H:i', strtotime($o['fecha_inicio'])) : 'Siempre' ?> → <?= $o['fecha_fin'] ? date('d/m H:i', strtotime($o['fecha_fin'])) : 'Sin fin' ?>
-          </td>
+          <td><?= (int)($o['cantidad_minima'] ?? 1) ?> un.</td>
           <td>
             <form method="POST" style="display:inline">
               <input type="hidden" name="act" value="toggle">
               <input type="hidden" name="id" value="<?= (int)$o['id'] ?>">
               <button type="submit" style="border:none;border-radius:20px;padding:4px 10px;font-size:.78rem;font-weight:600;cursor:pointer;background:<?= $o['activo']?'#dcfce7':'#f1f5f9' ?>;color:<?= $o['activo']?'#166534':'#64748b' ?>">
-                <?= $o['activo'] ? 'Activa' : 'Pausada' ?>
+                <?= $o['activo'] ? 'Activa' : 'Inactiva' ?>
               </button>
             </form>
           </td>
@@ -137,7 +140,7 @@ renderAdminStart('Ofertas', 'ofertas');
 </div>
 
 <div class="overlay" id="overlay-offer" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:100;align-items:center;justify-content:center;padding:1rem">
-  <form method="POST" enctype="multipart/form-data" class="modal" style="width:100%;max-width:480px;padding:1.5rem;max-height:90dvh;overflow-y:auto">
+  <form method="POST" enctype="multipart/form-data" class="modal" style="width:100%;max-width:460px;padding:1.5rem;max-height:90dvh;overflow-y:auto">
     <h3 id="offer-title" style="margin:0 0 1rem">Nueva oferta</h3>
     <input type="hidden" name="act" value="save">
     <input type="hidden" name="id" id="of-id" value="0">
@@ -154,27 +157,19 @@ renderAdminStart('Ofertas', 'ofertas');
     <div style="margin-bottom:1rem">
       <label style="display:block;font-weight:600;margin-bottom:4px">Tipo</label>
       <select name="tipo" id="of-tipo" style="width:100%">
-        <option value="precio_rebajado">Precio rebajado</option>
-        <option value="2x1">2x1</option>
-        <option value="texto_libre">Texto libre</option>
+        <option value="porcentaje">Porcentaje (%)</option>
+        <option value="precio_fijo">Precio fijo (₲)</option>
+        <option value="2x1">Promoción 2x1</option>
       </select>
-    </div>
-    <div style="margin-bottom:1rem">
-      <label style="display:block;font-weight:600;margin-bottom:4px">Precio oferta (si aplica)</label>
-      <input type="number" name="precio_oferta" id="of-precio" style="width:100%">
-    </div>
-    <div style="margin-bottom:1rem">
-      <label style="display:block;font-weight:600;margin-bottom:4px">Texto / Etiqueta (ej: 20% OFF)</label>
-      <input type="text" name="texto_badge" id="of-badge" style="width:100%">
     </div>
     <div style="display:flex;gap:8px;margin-bottom:1rem">
       <div style="flex:1">
-        <label style="display:block;font-weight:600;margin-bottom:4px">Inicio</label>
-        <input type="datetime-local" name="fecha_inicio" id="of-inicio" style="width:100%">
+        <label style="display:block;font-weight:600;margin-bottom:4px">Valor (% o ₲)</label>
+        <input type="number" step="0.01" name="valor" id="of-valor" style="width:100%">
       </div>
       <div style="flex:1">
-        <label style="display:block;font-weight:600;margin-bottom:4px">Fin</label>
-        <input type="datetime-local" name="fecha_fin" id="of-fin" style="width:100%">
+        <label style="display:block;font-weight:600;margin-bottom:4px">Cantidad mínima</label>
+        <input type="number" min="1" name="cantidad_minima" id="of-min" value="1" style="width:100%" required>
       </div>
     </div>
     <div style="margin-bottom:1rem">
@@ -198,12 +193,10 @@ function openOfferModal(o) {
   document.getElementById('offer-title').textContent = o.id ? 'Editar oferta' : 'Nueva oferta';
   document.getElementById('of-id').value = o.id || 0;
   document.getElementById('of-prod').value = o.producto_id || '';
-  document.getElementById('of-tipo').value = o.tipo || 'precio_rebajado';
-  document.getElementById('of-precio').value = o.precio_oferta || '';
-  document.getElementById('of-badge').value = o.texto_badge || '';
+  document.getElementById('of-tipo').value = o.tipo || 'porcentaje';
+  document.getElementById('of-valor').value = o.tipo === 'porcentaje' ? (o.porcentaje_descuento || '') : (o.precio_oferta || '');
+  document.getElementById('of-min').value = o.cantidad_minima || 1;
   document.getElementById('of-img-actual').value = o.imagen_url || '';
-  document.getElementById('of-inicio').value = o.fecha_inicio ? o.fecha_inicio.slice(0,16) : '';
-  document.getElementById('of-fin').value = o.fecha_fin ? o.fecha_fin.slice(0,16) : '';
   document.getElementById('of-activo').checked = o.activo !== false && o.activo !== 'f';
   document.getElementById('overlay-offer').style.display = 'flex';
 }
