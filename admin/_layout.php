@@ -28,6 +28,9 @@ function renderAdminStart(string $title, string $active) {
   th{background:#f8fafc;font-weight:600;color:#475569 !important;font-size:.8rem;text-transform:uppercase}
   input,select,textarea{background:#ffffff !important;color:#0f172a !important;border:1px solid #cbd5e1 !important;border-radius:8px;padding:8px 12px}
   @media (max-width: 768px) {
+    .hamburger-btn{display:flex !important;flex-direction:column !important;gap:4px !important;background:none !important;border:none !important;padding:6px !important;cursor:pointer !important}
+    .hamburger-btn span{display:block !important;width:20px !important;height:2px !important;background:#0f172a !important;border-radius:2px}
+    .topbar-actions .btn{padding:4px 8px !important;font-size:.76rem !important;white-space:nowrap}
     .sidebar{position:fixed !important;left:-260px !important;top:56px !important;bottom:0 !important;z-index:60 !important;transition:left .25s ease !important}
     .sidebar.open{left:0 !important}
     .admin-content{padding:1rem}
