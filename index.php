@@ -292,29 +292,31 @@ html[data-theme="light"],:root{
     }
     $destMin = max(1, (int)($dest['cantidad_minima'] ?? 1));
   ?>
-  <!-- 1. BANNER DESTACADO -->
-  <div id="ofertas-destacadas" style="background:linear-gradient(120deg,#0876A8 0%,#0284c7 65%,#20AFA3 100%);border-radius:16px;padding:1.5rem 2rem;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.5rem;box-shadow:0 10px 25px rgba(8,118,168,.2)">
-    <div style="flex:1;min-width:220px">
-      <div style="display:inline-block;background:#dc2626;color:#fff;font-size:.75rem;font-weight:800;padding:4px 12px;border-radius:20px;margin-bottom:.6rem">🔥 ¡OFERTAS ACTIVAS!</div>
-      <h2 style="margin:0 0 .35rem;font-size:1.5rem;color:#fff !important"><?= htmlspecialchars($dest['producto_nombre']) ?></h2>
-      <div style="font-size:.9rem;color:#e0f2fe;margin-bottom:.75rem">
-        <?= htmlspecialchars($destBadge) ?> · <?= $destMin > 1 ? "Desde {$destMin} " . htmlspecialchars($dest['unidad'] ?: 'un.') : 'Desde la 1ra unidad' ?>
-      </div>
-      <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:1rem">
-        <span style="font-size:1.75rem;font-weight:800;color:#fff">₲ <?= number_format($destFinal,0,',','.') ?></span>
-        <?php if ($destFinal < $destBase): ?>
-          <span style="font-size:1rem;text-decoration:line-through;color:#bae6fd">₲ <?= number_format($destBase,0,',','.') ?></span>
-        <?php endif; ?>
-      </div>
-      <a href="ofertas.php" style="display:inline-block;background:#fff;color:#0876A8;padding:8px 16px;border-radius:20px;font-weight:700;font-size:.85rem;text-decoration:none">Ver todas las ofertas →</a>
+  <!-- 1. BANNER DESTACADO (3 COLUMNAS) -->
+  <div id="ofertas-destacadas" style="background:linear-gradient(120deg,#0876A8 0%,#0284c7 65%,#20AFA3 100%);border-radius:16px;padding:1.25rem 1.75rem;color:#fff;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:center;gap:1.25rem;margin-bottom:1.5rem;box-shadow:0 10px 25px rgba(8,118,168,.2)">
+    <div>
+      <div style="display:inline-block;background:#dc2626;color:#fff;font-size:.85rem;font-weight:800;padding:6px 14px;border-radius:20px;margin-bottom:.6rem">🔥 ¡OFERTAS!</div>
+      <div style="font-size:1.1rem;font-weight:700;color:#fff">Aprovechá nuestras promociones vigentes</div>
     </div>
-    <?php if ($destImg): ?>
-      <div style="flex-shrink:0;text-align:center">
-        <img src="<?= htmlspecialchars($destImg) ?>" alt="<?= htmlspecialchars($dest['producto_nombre']) ?>" style="width:240px;max-width:100%;height:210px;object-fit:contain;display:block;filter:drop-shadow(0 12px 24px rgba(0,0,0,.22))">
+    <div style="text-align:center">
+      <?php if ($destImg): ?>
+        <img src="<?= htmlspecialchars($destImg) ?>" alt="<?= htmlspecialchars($dest['producto_nombre']) ?>" style="width:210px;max-width:100%;height:185px;object-fit:contain;display:inline-block;filter:drop-shadow(0 12px 24px rgba(0,0,0,.22))">
+      <?php endif; ?>
+    </div>
+    <div style="text-align:center">
+      <div style="font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:.35rem"><?= htmlspecialchars($dest['producto_nombre']) ?></div>
+      <div style="display:inline-block;background:#dc2626;color:#fff;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:12px;margin-bottom:.5rem"><?= htmlspecialchars($destBadge) ?></div>
+      <div style="background:#fff;color:#0f172a;border-radius:12px;padding:.6rem 1rem;margin-bottom:.6rem">
+        <div style="font-size:1.5rem;font-weight:800;color:#0876A8">₲ <?= number_format($destFinal,0,',','.') ?></div>
+        <?php if ($destFinal < $destBase): ?>
+          <div style="font-size:.85rem;text-decoration:line-through;color:#64748b">₲ <?= number_format($destBase,0,',','.') ?></div>
+        <?php endif; ?>
+        <div style="font-size:.78rem;color:#475569;font-weight:600;margin-top:2px"><?= $destMin > 1 ? "Desde {$destMin} unidades" : 'Desde la 1ra unidad' ?></div>
       </div>
-    <?php endif; ?>
+      <a href="ofertas.php" style="display:inline-block;background:#fff;color:#0876A8;padding:7px 16px;border-radius:20px;font-weight:700;font-size:.82rem;text-decoration:none">Ver todas las ofertas →</a>
+    </div>
   </div>
-  <a href="ofertas.php" style="position:fixed;bottom:86px;right:20px;z-index:45;background:#0876A8;color:#fff;padding:8px 14px;border-radius:24px;font-size:.82rem;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(8,118,168,.35)">🔥 Ofertas →</a>
+  <a href="ofertas.php" style="position:fixed;bottom:20px;right:92px;z-index:45;background:#0876A8;color:#fff;padding:10px 16px;border-radius:24px;font-size:.82rem;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(8,118,168,.35)">🔥 Ofertas</a>
   <?php endif; ?>
   <div id="catalog-content" style="scroll-margin-top:125px">
     <div class="empty-state"><div class="big">⏳</div><p>Cargando productos...</p></div>
