@@ -60,7 +60,6 @@ html[data-theme="light"],:root{
 .hero{background:var(--hero-bg) !important;color:var(--hero-text) !important;border-bottom:1px solid var(--border) !important}
 .hero h1,.hero p,.hero .stat-val,.hero .hero-stats .stat-val{color:var(--hero-text) !important;text-shadow:none !important;filter:none !important;font-family:'Inter',sans-serif !important}
 .hero .stat-val,.hero .hero-stats .stat-val{font-weight:600 !important;letter-spacing:-0.02em !important}
-.hero .hero-badge{background:var(--btn-primary) !important;color:#fff !important}
 .hero-stats .stat-lbl,.hero-stat span{color:var(--hero-sub) !important;opacity:0.85 !important;font-size:0.9rem !important;font-weight:600 !important;margin-top:4px !important;text-shadow:none !important}
 .filter-chips{background:var(--bg-card) !important;border-bottom:1px solid var(--border) !important}
 .product-card,.modal,.contact-strip{background:var(--bg-card) !important;border:1px solid var(--border) !important;color:var(--text) !important}
@@ -241,7 +240,6 @@ html[data-theme="light"],:root{
 <div class="hero">
   <div class="hero-inner hero-inner-flex">
     <div style="flex:1;min-width:260px">
-    <div class="hero-badge">✨ Catálogo Oficial</div>
     <h1><span><?= htmlspecialchars($bizName) ?></span><br>Productos &amp; Embalajes</h1>
     <p><?= htmlspecialchars($slogan) ?></p>
     <div class="hero-search" style="display:flex;gap:8px;align-items:center">
@@ -258,17 +256,12 @@ html[data-theme="light"],:root{
       <img src="assets/img/envy-color.png" alt="Envy Envayair">
     </div>
     <div class="hero-stats">
-      <div class="hero-stat"><strong id="stat-total"><?= $totalProds ?></strong><span>Productos</span></div>
-      <div class="hero-stat"><strong>24h</strong><span>Entrega</span></div>
-      <div class="hero-stat"><strong>15+</strong><span>Años</span></div>
     </div>
   </div>
 </div>
 
 <!-- FILTER CHIPS -->
 <div style="background:linear-gradient(90deg,#0369a1,#0284c7);color:#fff;padding:.65rem 1.25rem;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;font-size:.88rem;font-weight:600">
-  <span>🔥 ¡Precios mayoristas disponibles a partir de 3 unidades!</span>
-  <a href="https://wa.me/<?= htmlspecialchars($whatsapp) ?>?text=Hola!%20Quiero%20consultar%20por%20precios%20mayoristas%20y%20ofertas." target="_blank" style="background:#fff;color:#0369a1;padding:4px 12px;border-radius:20px;text-decoration:none;font-size:.8rem;font-weight:700">Consultar ofertas →</a>
 </div>
 <div class="filter-chips" id="filter-chips">
   <div class="chip active" onclick="filterCat('all',this)">🏪 Todos</div>
@@ -427,7 +420,6 @@ async function loadProducts() {
 
     if (prodData.success) {
       allProducts = prodData.products;
-      document.getElementById('stat-total').textContent = allProducts.length;
     }
     if (catData.success) buildChips(catData.categorias);
     renderCatalog();
