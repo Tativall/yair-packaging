@@ -132,9 +132,10 @@ html[data-theme="light"],:root{
   .side-menu .side-text, .side-menu .side-info-label { color: #cbd5e1 !important; }
   .side-menu .side-section-title, .side-menu .side-info-val, .side-menu .side-logo-name { color: #ffffff !important; }
   .catalog-bg { padding-left: 270px; }
-  .topbar { left: 270px !important; right: 0 !important; width: auto !important; max-width: none !important; }
-  .hero{padding:1.5rem 2rem !important}
-  .hero-mascot img{width:135px !important}
+  .topbar { display: none !important; }
+  .hero{padding:1rem 2rem !important;max-height:180px !important}
+  .hero-mascot img{width:110px !important}
+  #filter-chips{flex-wrap:nowrap !important;overflow-x:auto !important;justify-content:flex-start !important}
   .catalog-wrap{max-width:100% !important;padding:1.5rem 2rem !important}
   .product-grid{display:grid !important;grid-template-columns:repeat(auto-fill,minmax(210px,1fr)) !important;gap:16px !important}
   .product-card .product-img{height:185px !important}
@@ -300,7 +301,7 @@ html[data-theme="light"],:root{
     </div>
     <div style="text-align:center">
       <?php if ($destImg): ?>
-        <img src="<?= htmlspecialchars($destImg) ?>" alt="<?= htmlspecialchars($dest['producto_nombre']) ?>" style="width:210px;max-width:100%;height:185px;object-fit:contain;display:inline-block;filter:drop-shadow(0 12px 24px rgba(0,0,0,.22))">
+        <img src="<?= htmlspecialchars($destImg) ?>" alt="<?= htmlspecialchars($dest['producto_nombre']) ?>" style="width:245px;max-width:100%;height:220px;object-fit:contain;display:inline-block;filter:drop-shadow(0 12px 24px rgba(0,0,0,.22))">
       <?php endif; ?>
     </div>
     <div style="text-align:center">
